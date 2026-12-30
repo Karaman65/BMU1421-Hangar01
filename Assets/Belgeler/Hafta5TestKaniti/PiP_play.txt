@@ -1,0 +1,26 @@
+Actual Unity Play Mode: input-only aircraft takeoff/continued flight; real player load2, real Euler impacts; additional distant controlled fixture; render snapshots. Not manual gameplay.
+PASS: Inset camera and RT are dormant at spawn
+PASS: Main camera configured with0.4s shake and distant minimum0.55
+PASS: Overlay HUD and original mission defaults retained
+PASS: Actual input-only takeoff before bomb release
+PASS: First real player bomb released at Hurricane rack
+PASS: Release event automatically enables secondary camera and runtime RT
+PASS: Second real player bomb consumes remaining ammunition
+PASS: Close releases switch to newest bomb inside one window
+PASS: 640x360 feed and capacity2 unchanged
+PASS: Latest bomb actual impact focuses inset exactly once
+PASS: Two actual bombs generate two events and exactly one main shake per impact
+PASS: Inset camera shakes only for its tracked impact
+PASS: Aircraft keeps moving under real flight physics and mission timer continues with inset visible
+PASS: No pause, slow motion or physics timestep changes
+PASS: Full explosion feed remains visible during post-impact hold
+PASS: After2.5s hold, fade completes and camera/RT shut down
+PASS: Actual >180m impact triggers one main-camera minimum-intensity shake
+PASS: Actual distant impact has a measurable final-render angular shake: 0,271 degrees
+PASS: Camera render restores exact follow pose and HUD position
+INPUT DEBUG: enabled=True; controls=1; component=True; active=True; binding=<Keyboard>/v
+INPUT DEBUG: pressed=True; callbacks=1; value=1; acik=True
+PASS: V action turns optional bomb feed back on
+PASS: V toggles off without consuming flight input
+PASS: Scene reload resets inset, toggle, RT and subscriptions
+PASS: Existing damage/score/depots/racks/resupply/restart Play regressions pass

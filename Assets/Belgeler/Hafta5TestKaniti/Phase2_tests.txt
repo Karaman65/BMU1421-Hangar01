@@ -1,0 +1,1 @@
+PASS: Editor actual raycasts: clear/self excluded, wall blocked, hill TerrainCollider blocked, outside cone/range, visibility restored; original Radar default behavior unchanged. Timestamp interpolation/retarded moving-source delay, stationary 343m=1s, throttle and hearing range checks passed. NOT a Play/flight test.

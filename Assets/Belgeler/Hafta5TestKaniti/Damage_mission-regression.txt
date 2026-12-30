@@ -1,0 +1,53 @@
+Actual Unity Play Mode controlled fixtures, NOT manual takeoff/landing/combat testing.
+PASS: Initial 180 seconds, 2 bombs, 4 intact depots, health100 and three active guns; score reset0
+PASS: Rota5 is loadable in active Build scene list
+PASS: All three guns retain visual/acoustic sensors and aircraft health references
+PASS: Initial runway contact cannot grant resupply/time
+PASS: Release mission bomb 1
+PASS: Actual bomb spawns at alternating Hurricane left/right rack
+PASS: Actual Euler/swept bomb explosion destroys depot and awards configured points 1
+PASS: Destroyed depot cannot count/score twice
+PASS: Release mission bomb 2
+PASS: Actual bomb spawns at alternating Hurricane left/right rack
+PASS: Actual Euler/swept bomb explosion destroys depot and awards configured points 2
+PASS: Destroyed depot cannot count/score twice
+PASS: Resupply requires dwell time
+PASS: Safe base stop restores2 bombs and adds exactly90 seconds
+PASS: Standing in base does not repeat resupply
+PASS: Release mission bomb 3
+PASS: Actual bomb spawns at alternating Hurricane left/right rack
+PASS: Actual Euler/swept bomb explosion destroys depot and awards configured points 3
+PASS: Destroyed depot cannot count/score twice
+PASS: Release mission bomb 4
+PASS: Actual bomb spawns at alternating Hurricane left/right rack
+PASS: Actual Euler/swept bomb explosion destroys depot and awards configured points 4
+PASS: Destroyed depot cannot count/score twice
+PASS: Four destroyed depots win exactly once; controls, guns and bombing stop
+PASS: Finished mission clock is frozen
+PASS: Result panel has active clickable restart and actual statistics
+PASS: Debrief statistics and numerical score use mission state
+PASS: Success button reload resets depots/ammo/timer/health/enemies/physics; score reset0
+PASS: Fixture expends ammunition before resupply attempt
+PASS: Fixture expends ammunition before resupply attempt
+PASS: Empty load at spawn still requires a qualifying departure
+PASS: Resupply allowance 1 accepted after departure and empty load
+PASS: Fixture expends ammunition before resupply attempt
+PASS: Fixture expends ammunition before resupply attempt
+PASS: Resupply allowance 2 accepted after departure and empty load
+PASS: Fixture expends ammunition before resupply attempt
+PASS: Fixture expends ammunition before resupply attempt
+PASS: Third resupply denied: finite limit prevents unlimited ammunition/time
+PASS: Countdown zero fails mission
+PASS: Post-failure depot damage/progression blocked
+PASS: Result panel has active clickable restart and actual statistics
+PASS: Debrief statistics and numerical score use mission state
+PASS: Timeout restart resets complete state; score reset0
+PASS: Existing Saglik death event fails/stops mission
+PASS: Result panel has active clickable restart and actual statistics
+PASS: Debrief statistics and numerical score use mission state
+PASS: Health failure restart resets complete state; score reset0
+PASS: Existing crash event reaches Rota5 failure handler
+PASS: Result panel has active clickable restart and actual statistics
+PASS: Debrief statistics and numerical score use mission state
+PASS: Crash restart resets complete state; score reset0
+PASS: Configurable200HP depot is instantly destroyed by bomb exactly once across multiple colliders

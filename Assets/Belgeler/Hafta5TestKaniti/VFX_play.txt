@@ -1,0 +1,22 @@
+Actual Unity6000.3.22f1 Play Mode controlled VFX fixtures and camera-render snapshots; NOT manual flight.
+PASS: Only visual mesh scaled2x; physics root scale1
+PASS: Original life, mask, damage/radius retained
+PASS: One integrator/damage subscriber; no collider or obsolete sphere
+PASS: Both Hurricane bomb mounts retained
+PASS: Short shake layers onto active unmodified follow camera
+PASS: Cockpit HUD remains screen-space overlay, independent of shake
+PASS: 2x visual bomb matches unchanged Euler position/velocity after real physics steps
+PASS: Actual swept impact matches prediction; exactly one VFX event
+PASS: Actual nearby bomb event reaches camera shake subscriber
+PASS: Actual explosion inflicts100 damage exactly once, not twice
+PASS: VFX uses actual impact point and surface normal
+PASS: Six bounded particle layers; no physics colliders
+PASS: All VFX materials use URP particle shader
+PASS: Smoke remains at2.2s; all effects bounded bursts, <=30 particles/layer
+PASS: Shake distance falloff and out-of-range rejection
+PASS: Actual URP render callback applies short camera offset
+PASS: Render-end restores exact camera pose; HUD never moved
+PASS: No permanent shake offset after duration
+PASS: Sloped-surface VFX orientation supported
+PASS: Explosion self-cleans without persistent objects/material allocations
+PASS: Existing mission/racks/damage/scoring/resupply/restart Play fixtures remain green

@@ -1,0 +1,1 @@
+PASS: single inset/camera; HUD Overlay;640x360 runtime RT; main minimum.55/0.4s; secondary.28s; camera starts disabled; original flight and weapons unchanged.

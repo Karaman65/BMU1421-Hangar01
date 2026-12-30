@@ -1,0 +1,13 @@
+PASS: derleme açılınca kapak geliyor (Assets/Generated/MainMenu/MainMenu.unity); derlemedeki sahne sayısı 8 (kapak + 7 bölüm); ekran 1600×900
+PASS: kapakta sürüm yazıyor: 'SÜRÜM 1.0.0'
+PASS: KÜNYE ekranı açılıyor (44 satır), Esc ile kapanıyor
+PASS: Bölüm 1 kapaktan açıldı, 8 sn oynadı (kare ort 2,7 ms, en kötü 21 ms), hata kaydı 0; Esc → kapak
+PASS: Bölüm 2 kapaktan açıldı, 8 sn oynadı (kare ort 2,7 ms, en kötü 13 ms), hata kaydı 0; Esc → kapak
+PASS: Bölüm 3 kapaktan açıldı, 8 sn oynadı (kare ort 2,1 ms, en kötü 24 ms), hata kaydı 0; Esc → kapak
+PASS: Bölüm 4 kapaktan açıldı, 8 sn oynadı (kare ort 2,5 ms, en kötü 16 ms), hata kaydı 0; Esc → kapak
+PASS: Bölüm 5 kapaktan açıldı, 8 sn oynadı (kare ort 2,4 ms, en kötü 12 ms), hata kaydı 0; Esc → kapak
+PASS: Bölüm 6 kapaktan açıldı, 8 sn oynadı (kare ort 2,6 ms, en kötü 12 ms), hata kaydı 0; Esc → duraklatma menüsü → ANA MENÜ → kapak
+PASS: Bölüm 7 kapaktan açıldı, 8 sn oynadı (kare ort 2,6 ms, en kötü 11 ms), hata kaydı 0; Esc → duraklatma menüsü → ANA MENÜ → kapak
+PASS: Bölüm 4 baştan sona çalıştı: 12 sn, görev sonu 'VURULDUN — ÇAKILDIN: Engele veya dik yamaca çarpma' (uçağa kimse dokunmadı); 4797 kare, %99 8,4 ms, en kötü 12 ms, 0,5 sn'yi aşan donma 0; hata kaydı 0
+PASS: bütün test boyunca hata kaydı: 0
+PASS: TOPLAM: 0 hata

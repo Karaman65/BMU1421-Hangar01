@@ -1,0 +1,5 @@
+Oturum: 1 (bitirilen 1, kazanılan 1, bitirme oranı %100)
+Vurulma: 4 (oturum başına 4,0; avcıdan 4; geçitte %0)
+Bomba: 1 · durdurulan hedef: 5
+İtibar (oturum başına): ortalama 185, medyan 185, en düşük 185, en yüksek 185
+Şu anki denge: nişan eşiği 600 itibar · avcı ateş aralığı 0,30 sn, hasar 2, aynı anda 2

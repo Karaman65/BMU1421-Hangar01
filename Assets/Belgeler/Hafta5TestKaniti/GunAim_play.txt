@@ -1,0 +1,19 @@
+Automated Play ballistic fixtures + actual rendered frames. Not human aiming test.
+PASS: 200m convergence and physical wing muzzles
+PASS: Actual rays at 100m separation=2,971
+PASS: Visible physical tracer widths 100
+PASS: Streak lies on actual path
+PASS: Streak lies on actual path
+PASS: Two actual hits reduce HP and confirm only real damage at 100m
+PASS: Destruction smoke 100
+PASS: Wreck hit is not confirmed damage
+PASS: Actual rays at 200m separation=0,000
+PASS: Visible physical tracer widths 200
+PASS: Streak lies on actual path
+PASS: Streak lies on actual path
+PASS: Two actual hits reduce HP and confirm only real damage at 200m
+PASS: Destruction smoke 200
+PASS: Wreck hit is not confirmed damage
+PASS: TerrainCollider blocks bullets and suppresses enemy hit marker
+PASS: Score/bombs/objectives unchanged
+PASS: Existing F/turn/dive/AA/depot/bomb/mission regression suite

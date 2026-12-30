@@ -1,0 +1,1 @@
+score=370;elapsed=2.523;IMPORTANT: controlled teleported trigger/base fixtures, NOT measured route flight duration; initial threshold 400; revised threshold 1110

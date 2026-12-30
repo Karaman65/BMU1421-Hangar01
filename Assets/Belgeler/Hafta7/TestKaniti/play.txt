@@ -1,0 +1,16 @@
+Unity Play art/animation checks; not manual gameplay.
+PASS: Beam66 vertices/64 triangles with UV
+PASS: V0 lamp -> V1 range fade
+PASS: 7deg1200m additive shader connected
+PASS: Arched stone bridge256px; collider envelope unchanged
+PASS: Bridge mesh has tiled UVs
+PASS: Lighthouse default blackout state
+PASS: AA projectiles retain real movement plus0.22s trail
+PASS: Scene-specific URP post enabled
+PASS: Dawn quarter time uses SmoothStep, not linear
+PASS: Yandi transition without Exit Time starts rotating state
+PASS: Animator visibly rotates beacon, no code rotation conflict
+PASS: Dawn reaches0.85 sun and Slerp endpoint
+PASS: Bridge dust and water splash are World-space
+PASS: Existing33 night gameplay/mission/menu regression checks
+PASS: Natural sortie simulation executed and recorded (outcome separate)

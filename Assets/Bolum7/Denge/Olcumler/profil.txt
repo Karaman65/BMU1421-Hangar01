@@ -1,0 +1,6 @@
+Bölüm 7 · Kartal Koyu en kalabalık an (koyda 4 gemi, karada 4 tank, 2 avcı, oyuncu sürekli ateşte (16 mermi/sn), 1477 kare)
+kare süresi: ortalama 3,98 ms · %95 4,86 ms · en kötü 105,69 ms · bütçe 16,6 / 33,3 ms
+işler (kare başına ortalama): betikler (Update) 0,48 ms · betikler (LateUpdate) 0,13 ms · fizik 0,03 ms · betikler (FixedUpdate) 0,02 ms · parçacıklar 0,02 ms · çöp toplama 0,01 ms · kamera çizimi 0,00 ms
+çizim çağrısı 0, toplu çizim 0, GC 156,5 KB/kare
+profil dosyası: profil_kartal_koyu.raw (Unity Profiler → Load)
+ölçüm: otomatik test, Unity Editor batch modu, bu bilgisayar

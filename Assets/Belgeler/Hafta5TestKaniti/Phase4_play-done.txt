@@ -1,0 +1,1 @@
+Play fixtures executed; failures=0

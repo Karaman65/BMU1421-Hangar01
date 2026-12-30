@@ -1,0 +1,32 @@
+Etik sınır denetimi · 2026-12-07 16:46 · 8 sahne, 25 prefab, 3722 nesne tarandı · 26 eşleşme (elle incelenecek)
+  insan figürü: 21
+  bayrak / arma / sembol: 5
+  sivil hedef: 0
+Aranan kelimeler: insan figürü: insan, human, person, people, kisi, pilot, asker, soldier, crew, murettebat, figur, karakter, character, adam, kadin, woman, man, men, cocuk, child, yolcu, passenger, mankin, mannequin, ragdoll, humanoid, head, kafa | bayrak / arma / sembol: bayrak, flag, arma, emblem, insignia, roundel, kokart, cockade, sembol, symbol, swastika, gamali, hilal, crescent, yildiz, star, logo, nisan | sivil hedef: sivil, civil, civilian, hastane, hospital, okul, school, cami, mosque, kilise, church, konut, house, ev, mahalle, village, koylu, pazar, market
+
+bayrak / arma / sembol · Bolum3_Gece · GriKutu/StarSky · ad: 'StarSky' → 'star'
+bayrak / arma / sembol · Bolum4_KursunDaglari · GriKutu/StarSky · ad: 'StarSky' → 'star'
+bayrak / arma / sembol · Bolum5_KartalGecidi · GriKutu/StarSky · ad: 'StarSky' → 'star'
+bayrak / arma / sembol · Bolum6_Kokpit · GriKutu/StarSky · ad: 'StarSky' → 'star'
+bayrak / arma / sembol · Bolum7_Denge · GriKutu/StarSky · ad: 'StarSky' → 'star'
+insan figürü · Bolum3_Gece · GriKutu/Fener/Head · ad: 'Head' → 'head'
+insan figürü · Bolum3_Gece · GriKutu/Isildak_1/SearchlightHead · ad: 'SearchlightHead' → 'head'
+insan figürü · Bolum3_Gece · GriKutu/Isildak_2/SearchlightHead · ad: 'SearchlightHead' → 'head'
+insan figürü · Bolum3_Gece · GriKutu/Isildak_3/SearchlightHead · ad: 'SearchlightHead' → 'head'
+insan figürü · Bolum4_KursunDaglari · GriKutu/Fener/Head · ad: 'Head' → 'head'
+insan figürü · Bolum4_KursunDaglari · GriKutu/Isildak_1/SearchlightHead · ad: 'SearchlightHead' → 'head'
+insan figürü · Bolum4_KursunDaglari · GriKutu/Isildak_2/SearchlightHead · ad: 'SearchlightHead' → 'head'
+insan figürü · Bolum4_KursunDaglari · GriKutu/Isildak_3/SearchlightHead · ad: 'SearchlightHead' → 'head'
+insan figürü · Bolum5_KartalGecidi · GriKutu/Fener/Head · ad: 'Head' → 'head'
+insan figürü · Bolum5_KartalGecidi · GriKutu/Isildak_1/SearchlightHead · ad: 'SearchlightHead' → 'head'
+insan figürü · Bolum5_KartalGecidi · GriKutu/Isildak_2/SearchlightHead · ad: 'SearchlightHead' → 'head'
+insan figürü · Bolum5_KartalGecidi · GriKutu/Isildak_3/SearchlightHead · ad: 'SearchlightHead' → 'head'
+insan figürü · Bolum6_Kokpit · GriKutu/Fener/Head · ad: 'Head' → 'head'
+insan figürü · Bolum6_Kokpit · GriKutu/Isildak_1/SearchlightHead · ad: 'SearchlightHead' → 'head'
+insan figürü · Bolum6_Kokpit · GriKutu/Isildak_2/SearchlightHead · ad: 'SearchlightHead' → 'head'
+insan figürü · Bolum6_Kokpit · GriKutu/Isildak_3/SearchlightHead · ad: 'SearchlightHead' → 'head'
+insan figürü · Bolum7_Denge · GriKutu/Fener/Head · ad: 'Head' → 'head'
+insan figürü · Bolum7_Denge · GriKutu/Isildak_1/SearchlightHead · ad: 'SearchlightHead' → 'head'
+insan figürü · Bolum7_Denge · GriKutu/Isildak_2/SearchlightHead · ad: 'SearchlightHead' → 'head'
+insan figürü · Bolum7_Denge · GriKutu/Isildak_3/SearchlightHead · ad: 'SearchlightHead' → 'head'
+insan figürü · MainMenu · MainMenuCanvas/Controls/Title · yazı: 'PİLOT EL KİTABI' → 'pilot'

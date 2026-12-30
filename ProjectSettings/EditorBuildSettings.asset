@@ -6,8 +6,32 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Generated/MainMenu/MainMenu.unity
+    guid: fd1e4e5f77827684db5f0d36d69be447
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Generated/Rota4/Rota4.unity
+    guid: 1af3b537e7c385e49b207290614f3f99
+  - enabled: 1
+    path: Assets/Generated/Rota5/Rota5.unity
+    guid: e8e3c2c202dae654a8a6024b58d89f2b
+  - enabled: 1
+    path: Assets/Generated/Rota7/Bolum3_Gece.unity
+    guid: 567ce557fd4e6094188184e91502d573
+  - enabled: 1
+    path: Assets/Bolum4/Bolum4_KursunDaglari.unity
+    guid: a0104a5eafabd1e41a0cfb973c27d11e
+  - enabled: 1
+    path: Assets/Bolum5/Bolum5_KartalGecidi.unity
+    guid: 7ce40185f775b364ba4b029c1f0a9b9f
+  - enabled: 1
+    path: Assets/Bolum6/Bolum6_Kokpit.unity
+    guid: eb5b0fa7e839aa242870c16ef3780d5a
+  - enabled: 1
+    path: Assets/Bolum7/Bolum7_Denge.unity
+    guid: f6a4a1903f7e01148b278f5b075b3b50
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

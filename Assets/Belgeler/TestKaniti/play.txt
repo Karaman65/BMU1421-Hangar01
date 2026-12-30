@@ -1,0 +1,58 @@
+REAL Unity Editor Play Mode, scripted pilot and controlled physics fixtures. Not a human playtest.
+PASS: Spawn outside radar detection
+PASS: Fresh score, targets and configured countdown
+FLIGHT ATTEMPT: elapsed=195.22s, score=370, objectives=3/3, success=True, reason=, takeoff=4.76s, maxAltitude=124.63m, verticalVelocity=[-3.77,4.58]m/s. Pilot is scripted; uses saved scene countdown.
+PASS: Real controller/physics takeoff under scripted input
+PASS: Sortie 1 actual trigger 1: once-only +100
+PASS: Duplicate overlap cannot award twice
+PASS: Sortie 1 actual trigger 2: once-only +100
+PASS: Duplicate overlap cannot award twice
+PASS: Sortie 1 actual trigger 3: once-only +100
+PASS: Duplicate overlap cannot award twice
+PASS: All targets activate return-to-base
+PASS: Controlled base fixture: 300+30+40=370 success
+PASS: Career accumulates across real scene reloads
+PASS: 1110 threshold unlocks exactly once on third completed sortie
+PASS: Restart button active/interactable
+PASS: GraphicRaycaster reaches restart button, no blocking overlay
+PASS: Sortie 2 actual trigger 1: once-only +100
+PASS: Duplicate overlap cannot award twice
+PASS: Sortie 2 actual trigger 2: once-only +100
+PASS: Duplicate overlap cannot award twice
+PASS: Sortie 2 actual trigger 3: once-only +100
+PASS: Duplicate overlap cannot award twice
+PASS: All targets activate return-to-base
+PASS: Controlled base fixture: 300+30+40=370 success
+PASS: Career accumulates across real scene reloads
+PASS: 1110 threshold unlocks exactly once on third completed sortie
+PASS: Restart button active/interactable
+PASS: GraphicRaycaster reaches restart button, no blocking overlay
+PASS: Sortie 3 actual trigger 1: once-only +100
+PASS: Duplicate overlap cannot award twice
+PASS: Sortie 3 actual trigger 2: once-only +100
+PASS: Duplicate overlap cannot award twice
+PASS: Sortie 3 actual trigger 3: once-only +100
+PASS: Duplicate overlap cannot award twice
+PASS: All targets activate return-to-base
+PASS: Controlled base fixture: 300+30+40=370 success
+PASS: Career accumulates across real scene reloads
+PASS: 1110 threshold unlocks exactly once on third completed sortie
+PASS: Restart button active/interactable
+PASS: GraphicRaycaster reaches restart button, no blocking overlay
+PASS: Success restart resets scene, score, targets, physics, timer
+PASS: Last ten seconds countdown red
+PASS: Timeout panel and physics/mission stop
+PASS: No score after timeout
+PASS: Restart button active/interactable
+PASS: GraphicRaycaster reaches restart button, no blocking overlay
+PASS: Failure restart through UI click handler
+PASS: Actual Update clock expires without direct timer call
+PASS: Restart button active/interactable
+PASS: GraphicRaycaster reaches restart button, no blocking overlay
+PASS: Crash detector arms only after airborne clearance
+PASS: Real physics hard impact retains photo points without success bonuses
+PASS: Restart button active/interactable
+PASS: GraphicRaycaster reaches restart button, no blocking overlay
+PASS: Crash restart resets detector and score
+PASS: Gentle touchdown classifier accepts safe pitch/bank/sink
+PASS: Hard touchdown classifier rejects high sink

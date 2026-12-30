@@ -1,0 +1,1 @@
+Executed Play Mode; assertion failures=0. Check play.txt; scripted flight and fixture results distinguished.

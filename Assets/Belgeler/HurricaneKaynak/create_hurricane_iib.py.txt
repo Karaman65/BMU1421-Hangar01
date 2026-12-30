@@ -1,0 +1,217 @@
+"""Original Hurricane Mk IIB-inspired teaching/game model, created with bpy.
+No downloaded meshes, textures, national markings, or instructor assets.
+Blender nose=-Y, up=Z; metres. Run: blender --background --python this_file.py
+"""
+from pathlib import Path
+import bpy, bmesh, math, json
+from mathutils import Vector
+
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/'output'
+ASSET=ROOT/'unity/Hangar01/Assets/Models/Hurricane_Original'
+OUT.mkdir(exist_ok=True);ASSET.mkdir(parents=True,exist_ok=True)
+bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
+scene=bpy.context.scene
+scene.unit_settings.system='METRIC';scene.unit_settings.scale_length=1;scene.unit_settings.length_unit='METERS'
+STATIC=[]
+def mat(name,color,metal=0,rough=.6,alpha=1):
+    m=bpy.data.materials.new(name);m.diffuse_color=(*color,alpha);m.use_nodes=True
+    s=m.node_tree.nodes.get('Principled BSDF');s.inputs['Base Color'].default_value=(*color,alpha)
+    s.inputs['Metallic'].default_value=metal;s.inputs['Roughness'].default_value=rough;s.inputs['Alpha'].default_value=alpha
+    if alpha<1:s.inputs['Transmission Weight'].default_value=.25
+    return m
+olive=mat('HH_Olive',(.24,.28,.18));camo=mat('HH_Slate',(.13,.17,.17));under=mat('HH_Underside',(.48,.53,.51))
+metal=mat('HH_Metal',(.36,.39,.4),.65,.32);dark=mat('HH_Rubber',(.035,.04,.043),0,.8)
+black=mat('HH_Interior',(.055,.067,.06));glass=mat('HH_Glass',(.22,.42,.5),.25,.18,.55)
+exhaust=mat('HH_Exhaust',(.19,.13,.1),.6,.65);yellow=mat('HH_BladeTips',(.76,.61,.25))
+seatmat=mat('HH_Seat',(.31,.19,.1),0,.8)
+def mesh(name,verts,faces,material,static=True,smooth=False):
+    data=bpy.data.meshes.new(name);data.from_pydata(verts,[],faces);data.update()
+    bm=bmesh.new();bm.from_mesh(data);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(data);bm.free()
+    obj=bpy.data.objects.new(name,data);bpy.context.collection.objects.link(obj);obj.data.materials.append(material)
+    for p in data.polygons:p.use_smooth=smooth
+    if static:STATIC.append(obj)
+    return obj
+def apply(obj):
+    bpy.ops.object.select_all(action='DESELECT');obj.select_set(True);bpy.context.view_layer.objects.active=obj
+    bpy.ops.object.transform_apply(location=False,rotation=True,scale=True)
+def cube(name,pos,scale,material,bevel=0):
+    bpy.ops.mesh.primitive_cube_add(size=1,location=pos);o=bpy.context.object;o.name=name;o.dimensions=scale;o.data.materials.append(material);apply(o)
+    if bevel:
+        mod=o.modifiers.new('Small edge radii','BEVEL');mod.width=bevel;mod.segments=2
+        bpy.ops.object.modifier_apply(modifier=mod.name)
+    STATIC.append(o);return o
+def cyl(name,pos,radius,depth,material,axis=(0,0,1),n=16,static=True):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=n,radius=radius,depth=depth,location=pos)
+    o=bpy.context.object;o.name=name;o.rotation_euler=Vector(axis).to_track_quat('Z','Y').to_euler();o.data.materials.append(material);apply(o)
+    for p in o.data.polygons:p.use_smooth=len(p.vertices)==4
+    if static:STATIC.append(o)
+    return o
+def rod(name,a,b,r,material,n=10):
+    a,b=Vector(a),Vector(b);return cyl(name,(a+b)/2,r,(b-a).length,material,b-a,n)
+def loft(name,stations,material,n=24):
+    # y, half width, centre z, vertical radius
+    v=[(w*math.cos(i*math.tau/n),y,z+h*math.sin(i*math.tau/n)) for y,w,z,h in stations for i in range(n)]
+    f=[tuple(reversed(range(n)))]+[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(len(stations)-1) for i in range(n)]+[tuple(range((len(stations)-1)*n,len(stations)*n))]
+    o=mesh(name,v,f,material,smooth=True);o.data.polygons[0].use_smooth=False;o.data.polygons[-1].use_smooth=False;return o
+
+fuselage=loft('Tapered_fuselage',[(-4.23,.4,1.78,.44),(-4,.52,1.78,.53),(-3.5,.62,1.76,.59),(-2.7,.65,1.73,.62),(-1.6,.64,1.7,.65),(-.65,.57,1.66,.65),(.25,.51,1.67,.64),(1.05,.45,1.72,.58),(1.8,.37,1.74,.48),(2.7,.27,1.73,.35),(3.5,.19,1.7,.23),(4.25,.12,1.66,.15),(4.9,.02,1.64,.05)],olive)
+fuselage.data.materials.append(camo);fuselage.data.materials.append(under)
+for p in fuselage.data.polygons:
+    c=p.center;p.material_index=2 if c.z<1.48 else (1 if math.sin(c.y*1.5+c.x*3)>.4 else 0)
+
+def wing(name,side,stations,z,thickness=.135):
+    # stations = half span, leading y, chord. Airfoil rings use cosine chord spacing.
+    xs=[.5*(1-math.cos(math.pi*i/12)) for i in range(13)]
+    ring=[(u,1) for u in xs]+[(u,-1) for u in reversed(xs[1:-1])]
+    verts=[]
+    for x,lead,chord in stations:
+        for u,sgn in ring:
+            h=5*thickness*chord*(.2969*math.sqrt(u)-.126*u-.3516*u*u+.2843*u**3-.1036*u**4)
+            verts.append((side*x,lead+u*chord,z+max(0,x-1.6)*.052+sgn*h))
+    n=len(ring);faces=[tuple(reversed(range(n)))]+[(a*n+i,a*n+(i+1)%n,(a+1)*n+(i+1)%n,(a+1)*n+i) for a in range(len(stations)-1) for i in range(n)]+[tuple(range((len(stations)-1)*n,len(stations)*n))]
+    o=mesh(name,verts,faces,olive,smooth=True);o.data.materials.append(camo);o.data.materials.append(under)
+    for p in o.data.polygons:
+        c=p.center;average=z+max(0,abs(c.x)-1.6)*.052
+        p.material_index=2 if c.z<average-.005 else (1 if math.sin(c.x*1.5+c.y*2)>.1 else 0)
+    return o
+stations=[(0,-1.65,2.75),(1.2,-1.65,2.7),(2.5,-1.5,2.42),(4.3,-1.19,1.96),(5.45,-.86,1.36),(5.9,-.58,.85),(6.07,-.34,.32),(6.1,-.21,.015)]
+for side in [-1,1]:
+    wing(('Port' if side<0 else 'Starboard')+'_low_wing',side,stations,1.11)
+    wing('Tailplane',side,[(0,3.35,1.32),(1.1,3.5,1.2),(1.75,3.72,.82),(2.04,3.96,.28),(2.08,4.1,.015)],1.67,.09)
+    # Aileron separation lines are shallow, not unsupported box wings.
+    rod('Aileron_hinge',(side*3.05,.56,1.25),(side*5.38,.22,1.39),.009,camo)
+    rod('Tail_elevator_hinge',(side*.45,4.38,1.74),(side*1.75,4.3,1.8),.008,camo)
+    # Twelve flush .303-like ports, six per wing; no cannon barrels.
+    for k in range(6):
+        x=2.6+k*.18;y=-1.5+(x-2.5)*.17
+        cyl('Flush_wing_port',(side*x,y-.018,1.16+(x-1.6)*.052),.028,.035,black,(0,1,0),12)
+    for y in [-3.45,-3.27,-3.09,-2.91,-2.73,-2.55]:
+        rod('Exhaust_stack',(side*.57,y,1.88),(side*.8,y+.10,1.84),.064,exhaust,12)
+    # Undercarriage (visual only; Unity's existing collision setup stays intact).
+    rod('Main_gear_strut',(side*1.45,-.9,1.13),(side*1.65,-1.55,.44),.075,metal)
+    rod('Gear_brace',(side*.86,-.5,1.04),(side*1.65,-1.55,.44),.035,olive)
+    door=cube('Gear_door',(side*1.5,-1.22,.83),(.045,.53,.75),under,.025);door.rotation_euler.x=.36
+    bpy.ops.mesh.primitive_torus_add(major_segments=32,minor_segments=12,location=(side*1.68,-1.55,.44),major_radius=.31,minor_radius=.13,rotation=(0,math.pi/2,0))
+    tire=bpy.context.object;tire.name='Main_tire';tire.data.materials.append(dark);apply(tire);STATIC.append(tire)
+    for p in tire.data.polygons:p.use_smooth=True
+    cyl('Wheel_hub',(side*1.68,-1.55,.44),.235,.19,metal,(1,0,0),24)
+    cyl('Wheel_axle',(side*1.81,-1.55,.44),.085,.025,camo,(1,0,0),16)
+    # Two distinct racks under the wing, with a clear attachment point exported below.
+    rack=cube('Bomb_rack',(side*2.65,-.12,.89),(.13,.75,.13),metal,.025)
+    for yy in [-.34,.08]:rod('Rack_sway_brace',(side*2.65,yy,.94),(side*2.83,yy,.77),.022,metal)
+    # Cowl panel seams and small fasteners.
+    rod('Cowl_seam',(side*.61,-3.85,2),(side*.64,-1.9,2.1),.009,camo)
+    for y in [-3.7,-3.1,-2.5,-1.9]:cyl('Cowl_fastener',(side*.635,y,1.98),.018,.012,metal,(1,0,0),8)
+
+outline=[(3.07,1.7),(3.37,2.39),(3.65,2.99),(3.89,3.29),(4.13,3.36),(4.36,3.20),(4.65,2.74),(4.88,1.65)]
+v=[(x,y,z) for x in [-.055,.055] for y,z in outline];n=len(outline)
+mesh('Fin_rudder',v,[tuple(reversed(range(n))),tuple(range(n,n*2))]+[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],olive)
+rod('Rudder_hinge',(.061,4.35,1.75),(.061,4.29,3.17),.009,camo)
+rod('Tailwheel_leg',(0,3.92,1.54),(0,4.12,1.14),.042,metal)
+cyl('Tailwheel',(0,4.14,1.14),.18,.12,dark,(1,0,0),20)
+cyl('Tailwheel_hub',(.065,4.14,1.14),.065,.02,metal,(1,0,0),12)
+
+# Hurricane's characteristic belly radiator, shaped housing and recessed grille.
+loft('Radiator_fairing',[(-.5,.23,.78,.15),(-.35,.35,.74,.22),(.45,.35,.74,.22),(.95,.23,.82,.14)],under,12)
+cube('Radiator_mouth',(0,-.505,.77),(.42,.014,.22),black,.025)
+for x in [-.15,-.075,0,.075,.15]:rod('Radiator_grille',(x,-.522,.68),(x,-.522,.86),.007,metal,6)
+cube('Chin_intake',(0,-3.0,1.08),(.38,.64,.19),under,.07)
+cube('Chin_intake_mouth',(0,-3.325,1.09),(.25,.015,.09),black,.02)
+cube('Cockpit_dark_floor',(0,.1,2.15),(.72,1.3,.13),black,.05)
+seat=cube('Seat',(0,.5,2.30),(.42,.18,.40),seatmat,.06)
+cube('Instrument_coaming',(0,-.65,2.26),(.66,.18,.16),black,.04)
+
+# Four section framed canopy. Individual panes are retained as a separate glass mesh.
+sections=[(-.92,.29,2.28,2.68),(-.55,.37,2.27,2.94),(.42,.36,2.28,2.96),(1.03,.29,2.28,2.72)]
+cross=[]
+for y,w,bottom,top in sections:cross.append([(-w,y,bottom),(-w*.76,y,top-.1),(0,y,top),(w*.76,y,top-.1),(w,y,bottom)])
+gv=[p for ring in cross for p in ring];gf=[]
+for j in range(3):
+    for i in range(4):gf.append((j*5+i,(j+1)*5+i,(j+1)*5+i+1,j*5+i+1))
+gf+=[tuple(reversed(range(5))),tuple(range(15,20))]
+canopy=mesh('CanopyGlass',gv,gf,glass,False)
+for ring in cross:
+    for a,b in zip(ring,ring[1:]):rod('Canopy_frame',a,b,.018,olive,8)
+for j in range(5):
+    for i in range(3):rod('Canopy_longeron',cross[i][j],cross[i+1][j],.014,olive,8)
+rod('Radio_mast',(0,1.2,2.25),(0,1.3,2.85),.024,olive)
+rod('Antenna_wire',(0,1.3,2.85),(0,4,3.32),.0035,black,6)
+rod('Pitot',(-4.3,-1.05,1.13),(-4.3,-1.7,1.13),.022,metal)
+
+# Separate propeller, three shaped blades; pivot is exactly on the engine axis.
+prop_parts=[];pc=Vector((0,-4.35,1.78))
+for blade in range(3):
+    angle=blade*math.tau/3
+    verts=[]
+    rings=[(.24,.08,0),(.52,.19,.01),(1.0,.22,.035),(1.40,.14,.05),(1.55,.02,.04)]
+    for r,w,sweep in rings:
+        for a,b in [(-1,-1),(1,-1),(1,1),(-1,1)]:
+            x=sweep+a*w;z=r;y=b*.024+a*w*.2
+            verts.append(tuple(pc+Vector((x*math.cos(angle)+z*math.sin(angle),y,z*math.cos(angle)-x*math.sin(angle)))))
+    faces=[(3,2,1,0)]+[(j*4+i,j*4+(i+1)%4,(j+1)*4+(i+1)%4,(j+1)*4+i) for j in range(4) for i in range(4)]+[(16,17,18,19)]
+    o=mesh('Propeller_blade',verts,faces,dark,False,True);o.data.materials.append(yellow)
+    for p in o.data.polygons:
+        if p.index>=13:p.material_index=1
+    prop_parts.append(o)
+spinner=loft('Spinner',[(-4.9,.008,1.78,.008),(-4.82,.17,1.78,.17),(-4.63,.33,1.78,.33),(-4.35,.42,1.78,.42),(-4.23,.42,1.78,.42)],olive,32)
+STATIC.remove(spinner);prop_parts.append(spinner)
+# Original smooth, unmarked camouflage. Authored analytically here, no external image.
+import numpy as np
+N=1024
+yy,xx=np.mgrid[0:N,0:N];xx=xx/(N-1)*12.4-6.2;yy=yy/(N-1)*10-5
+field=np.sin(xx*.85+yy*1.1)+.5*np.sin(yy*1.8-xx*1.2)+.22*np.sin(xx*2.4+.4)
+blend=np.clip((field-.12)*24+.5,0,1);blend=blend*blend*(3-2*blend)
+rgba=np.ones((N,N,4),dtype=np.float32)
+for i,(a,b) in enumerate(zip((.35,.39,.25),(.19,.23,.22))):rgba[:,:,i]=a*(1-blend)+b*blend
+image=bpy.data.images.new('Original_Procedural_Camo',width=N,height=N,alpha=True)
+image.pixels.foreach_set(rgba.ravel());image.filepath_raw=str(ASSET/'Hurricane_Camo.png');image.file_format='PNG';image.save();image.pack()
+for material in [olive,camo]:
+    tex=material.node_tree.nodes.new('ShaderNodeTexImage');tex.image=image
+    material.node_tree.links.new(tex.outputs['Color'],material.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+for obj in STATIC+prop_parts+[canopy]:
+    uv=obj.data.uv_layers.new(name='PlanarOriginal')
+    for loop in obj.data.loops:
+        p=obj.matrix_world@obj.data.vertices[loop.vertex_index].co;uv.data[loop.index].uv=((p.x+6.2)/12.4,(p.y+5)/10)
+def join(objects,name,origin):
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in objects:o.select_set(True)
+    bpy.context.view_layer.objects.active=objects[0];bpy.ops.object.join();obj=bpy.context.object;obj.name=name
+    scene.cursor.location=origin;bpy.ops.object.origin_set(type='ORIGIN_CURSOR');apply(obj);return obj
+body=join(STATIC,'HurricaneBody',(0,0,0));prop=join(prop_parts,'Pervane',pc)
+root=bpy.data.objects.new('Hurricane_Original',None);bpy.context.collection.objects.link(root)
+for o in [body,canopy,prop]:o.parent=root
+empties=[]
+for name,location in [('BombMount_L',(-2.65,-.12,.70)),('BombMount_R',(2.65,-.12,.70)),('NoseReference',(0,-4.9,1.78)),('UpReference',(0,0,3))]:
+    o=bpy.data.objects.new(name,None);bpy.context.collection.objects.link(o);o.parent=root;o.location=location;o.empty_display_size=.18;empties.append(o)
+root['provenance']='Independently authored bpy mesh, 2026-10-20. Hurricane Mk IIB-inspired; NOT instructor asset.'
+model=[root,body,canopy,prop]+empties
+bpy.ops.object.select_all(action='DESELECT')
+for o in model:o.select_set(True)
+bpy.context.view_layer.objects.active=root
+bpy.ops.export_scene.fbx(filepath=str(ASSET/'Hurricane_Original.fbx'),use_selection=True,object_types={'MESH','EMPTY'},global_scale=1,apply_unit_scale=True,apply_scale_options='FBX_SCALE_ALL',axis_forward='-Z',axis_up='Y',use_space_transform=True,bake_space_transform=True,add_leaf_bones=False,bake_anim=False,path_mode='AUTO')
+
+# Independent numerical validation, saved with the editable source.
+points=[o.matrix_world@Vector(c) for o in [body,canopy,prop] for c in o.bound_box]
+dims=[max(p[i] for p in points)-min(p[i] for p in points) for i in range(3)]
+tris=sum(sum(len(p.vertices)-2 for p in o.data.polygons) for o in [body,canopy,prop])
+assert abs(dims[0]-12.2)<.02 and abs(dims[1]-9.8)<.03,(dims,tris)
+assert all(abs(v-1)<1e-6 for v in prop.scale) and all(abs(v)<1e-6 for v in prop.rotation_euler)
+report={'blender':bpy.app.version_string,'dimensions_m':dims,'triangles':tris,'meshes':3,'propeller':prop.name,'propeller_pivot_blender':list(prop.location),'mounts':{o.name:list(o.location) for o in empties[:2]},'provenance':root['provenance']}
+(OUT/'Hurricane_Original_report.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+
+# Neutral studio previews, separate from exported model objects.
+floor=cube('PreviewGround',(0,0,-.08),(200,200,.1),mat('Studio',(.13,.15,.17)))
+def camera(name,position,target,scale):
+    bpy.ops.object.camera_add(location=position);cam=bpy.context.object;cam.name=name;cam.rotation_euler=(Vector(target)-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.type='ORTHO';cam.data.ortho_scale=scale;return cam
+cam=camera('PreviewCamera',(12,-15,10),(0,0,1.2),17);scene.camera=cam
+bpy.ops.object.light_add(type='AREA',location=(0,-6,12));key=bpy.context.object;key.data.energy=2200;key.data.shape='DISK';key.data.size=9
+bpy.ops.object.light_add(type='AREA',location=(-9,4,8));bpy.context.object.data.energy=1500;bpy.context.object.data.size=8
+scene.world.color=(.32,.32,.32);scene.render.engine='CYCLES';scene.cycles.samples=40
+scene.render.resolution_x=1400;scene.render.resolution_y=1000;scene.render.resolution_percentage=100
+scene.view_settings.view_transform='AgX';scene.render.image_settings.file_format='PNG'
+bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'Hurricane_Original.blend'))
+scene.render.filepath=str(OUT/'Hurricane_Original_preview.png');bpy.ops.render.render(write_still=True)
+cam.location=(0,0,21);cam.rotation_euler=(Vector((0,0,0))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.ortho_scale=15
+scene.render.filepath=str(OUT/'Hurricane_Original_top.png');bpy.ops.render.render(write_still=True)
+print('HURRICANE_BUILD_PASS '+json.dumps(report))

@@ -1,0 +1,9 @@
+Actual Unity Play Mode; scripted INPUT-ONLY pilot, not human gameplay. Enemy guns/crash/health and saved flight physics remain enabled. TimeScale4; fixedDeltaTime unchanged.
+CONTACT t=0.085; object=Asphalt; relativeSpeed=0.118; y=0.182
+FLIGHT_DROP t=35.292; target=1; port=BombMount_L; AGL=112.796; expectedImpact=(112.00, 0.43, 430.19)
+TRIAL initialLimit=180; actualPlay=true; inputOnly=true; finished=True; won=False; elapsed_s=180.001; remaining_s=0.000; depots=1/4; resupply=0; health=75; score=100; bombsDropped=1; takeoff_s=4.911; maxY_m=137.995; verticalVelocityMin_mps=-0.535; verticalVelocityMax_mps=4.566; maxBank_deg=31.524; maxCameraRoll_deg=0.011; propMoved=True; contacts=1; reason=SÜRE DOLDU
+CONTACT t=0.105; object=Asphalt; relativeSpeed=0.117; y=0.182
+FLIGHT_DROP t=35.274; target=1; port=BombMount_L; AGL=112.789; expectedImpact=(112.00, 0.40, 430.20)
+TRIAL initialLimit=150; actualPlay=true; inputOnly=true; finished=True; won=False; elapsed_s=150.001; remaining_s=0.000; depots=1/4; resupply=0; health=100; score=100; bombsDropped=1; takeoff_s=4.887; maxY_m=137.995; verticalVelocityMin_mps=-0.536; verticalVelocityMax_mps=4.568; maxBank_deg=31.524; maxCameraRoll_deg=0.011; propMoved=True; contacts=1; reason=SÜRE DOLDU
+SCORE_RACK_FIXTURES PASS; actual release points, depot points once, score in UI, reset through real scene reload; controlled positioning, not route flight.
+RESTORED True: saved180s, score0, two bombs, health100, three guns, active flight and dynamic physics. No scene was saved from Play.

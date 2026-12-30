@@ -1,0 +1,1 @@
+PASS: fresh extracted full-manifest Unity project compiled, Rota7 opened, actual Play3s, references/counts/shader/initial state and render checked. CLI, not manual Hub or human flight.

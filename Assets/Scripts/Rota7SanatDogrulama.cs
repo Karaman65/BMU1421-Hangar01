@@ -1,0 +1,25 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
+public sealed class Rota7SanatDogrulama:MonoBehaviour {
+ const string D="H7ArtChecks/";int failures;
+ void Check(bool ok,string s){File.AppendAllText(D+"play.txt",(ok?"PASS: ":"FAIL: ")+s+"\n");if(!ok)failures++;}
+ IEnumerator Start(){DontDestroyOnLoad(gameObject);Directory.CreateDirectory(D);File.WriteAllText(D+"play.txt","Unity Play art/animation checks; not manual gameplay.\n");var it=Run();while(true){object v=null;bool n;try{n=it.MoveNext();if(n)v=it.Current;}catch(Exception e){Check(false,e.ToString());break;}if(!n)break;yield return v;}File.WriteAllText(D+"done.txt","failures="+failures);}
+ void Picture(string file,Vector3 point){var hud=FindFirstObjectByType<Rota7HUD>();var c=hud.kamera;var pos=c.transform.position;var rot=c.transform.rotation;c.transform.position=point+new Vector3(0,150,-520);c.transform.LookAt(point);typeof(Rota5BombaKameraKontrolu).GetMethod("Snapshot",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic).Invoke(null,new object[]{c,hud.GetComponent<Canvas>(),FindFirstObjectByType<Rota5BombaKamerasi>(),D+file});c.transform.SetPositionAndRotation(pos,rot);}
+ IEnumerator Run(){yield return null;var m=FindFirstObjectByType<Rota7Gorev>();var beam=m.isiklar[0].huzme.GetComponent<MeshFilter>().sharedMesh;
+ Check(beam.vertexCount==66&&beam.triangles.Length/3==64&&beam.uv.Length==66,"Beam66 vertices/64 triangles with UV");Check(beam.uv.Min(v=>v.y)==0&&beam.uv.Max(v=>v.y)==1,"V0 lamp -> V1 range fade");Check(m.isiklar.All(l=>l.spot.spotAngle==7&&l.yarimAci==3.5f&&l.huzme.sharedMaterial.shader.name=="Hangar01/IsikHuzmesi"),"7deg1200m additive shader connected");
+ Check(m.kopru.parcalar.All(p=>p.GetComponent<Renderer>().sharedMaterial.mainTexture.width==256&&Mathf.Abs(p.GetComponent<Renderer>().sharedMaterial.GetFloat("_Smoothness")-.08f)<.001f&&p.GetComponent<BoxCollider>().size==Vector3.one),"Arched stone bridge256px; collider envelope unchanged");Check(m.kopru.parcalar.All(p=>p.GetComponent<MeshFilter>().sharedMesh.uv.Length>0),"Bridge mesh has tiled UVs");
+ var f=FindFirstObjectByType<Rota7Fener>();Check(!f.animator.GetBool("Yandi")&&f.huzmeler.All(r=>!r.enabled)&&Mathf.Abs(f.lamba.intensity-.3f)<.01f,"Lighthouse default blackout state");Check(m.toplar.All(g=>Mathf.Abs(g.mermiPrefab.GetComponent<TrailRenderer>().time-.22f)<.001f),"AA projectiles retain real movement plus0.22s trail");
+ var camera=FindFirstObjectByType<Rota7HUD>().kamera;Check(camera.GetUniversalAdditionalCameraData().renderPostProcessing,"Scene-specific URP post enabled");Picture("bridge-night.png",m.kopru.parcalar[1].position);
+ m.ucus.enabled=false;m.ucak.govde.isKinematic=true;foreach(var top in m.toplar){top.GetComponent<Rota7GeceGorusu>().enabled=false;top.enabled=false;}
+ m.Guncelle(182-m.Sure);Check(Mathf.Abs(m.SafakT-.15625f)<.0001f,"Dawn quarter time uses SmoothStep, not linear");yield return null;yield return new WaitForSeconds(.75f);Check(f.animator.GetBool("Yandi")&&f.animator.GetCurrentAnimatorStateInfo(0).IsName("Dönüyor")&&f.huzmeler.All(r=>r.enabled),"Yandi transition without Exit Time starts rotating state");float angle=f.animator.transform.Find("Head").localEulerAngles.y;yield return new WaitForSeconds(2);Check(Mathf.Abs(Mathf.DeltaAngle(angle,f.animator.transform.Find("Head").localEulerAngles.y))>60,"Animator visibly rotates beacon, no code rotation conflict");Picture("lighthouse-dawn.png",f.transform.position);m.Guncelle(190-m.Sure);yield return null;Check(m.SafakT==1&&Mathf.Abs(m.gunes.intensity-.85f)<.001f,"Dawn reaches0.85 sun and Slerp endpoint");
+ var fx=m.kopru.sanat;fx.Emit(m.kopru.parcalar[1].position,false);fx.Emit(m.kopru.parcalar[1].position+Vector3.down*23,true);yield return new WaitForSeconds(.2f);Check(FindObjectsByType<ParticleSystem>(FindObjectsSortMode.None).Where(p=>p.name=="BridgeDust"||p.name=="BridgeSplash").All(p=>p.main.simulationSpace==ParticleSystemSimulationSpace.World),"Bridge dust and water splash are World-space");Picture("dust-splash.png",m.kopru.parcalar[1].position);
+ UnityEngine.SceneManagement.SceneManager.LoadScene(Rota7Menu.ScenePath);yield return null;yield return null;File.Delete("H7Checks/done.txt");new GameObject("Full existing night regression").AddComponent<Rota7Dogrulama>();float end=Time.realtimeSinceStartup+100;while(!File.Exists("H7Checks/done.txt")&&Time.realtimeSinceStartup<end)yield return null;Check(File.Exists("H7Checks/done.txt")&&File.ReadAllText("H7Checks/done.txt").Contains("failures=0"),"Existing33 night gameplay/mission/menu regression checks");
+ UnityEngine.SceneManagement.SceneManager.LoadScene(Rota7Menu.ScenePath);yield return null;yield return null;File.Delete("H7ArtChecks/flight-done.txt");new GameObject("Natural flight attempt").AddComponent<Rota7TamUcus>();end=Time.realtimeSinceStartup+150;while(!File.Exists("H7ArtChecks/flight-done.txt")&&Time.realtimeSinceStartup<end)yield return null;Check(File.Exists("H7ArtChecks/flight-done.txt"),"Natural sortie simulation executed and recorded (outcome separate)");
+ }
+}
+#endif

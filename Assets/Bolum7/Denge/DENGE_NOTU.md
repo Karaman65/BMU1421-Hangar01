@@ -1,0 +1,106 @@
+# Denge Notu · Bölüm 7 (Kartal Koyu)
+
+Bu not iki bölümden oluşuyor:
+
+1. **Ölçülenler:** otomatik testte gerçekten ölçülen sayılar (performans, havuz).
+2. **Oyun testinden sonra doldurulacaklar:** itibar eşiği ve avcı saldırganlığı kararları. Bu kararlar gerçek oyuncu verisi ister. Sayılar 3 kişilik oyun testinden ve Kara Kutu Raporu'ndan gelecek; boş alanlar bu yüzden bilerek boş bırakıldı.
+
+Denge değerleri koddan ayrı, tek bir dosyada duruyor: `Assets/Bolum7/Denge/Denge.asset`. Inspector'da değiştirilip kaydedilir; sahneyi yeniden kurmak bu dosyadaki değerleri ezmez.
+
+---
+
+## 1 · Ölçülenler
+
+### En kalabalık anın profili
+
+Ölçülen an: koyda 4 gemi, karada 4 tank, 2 avcı. Oyuncu 6 saniye boyunca gerçek atış hızıyla (saniyede 16 mermi) sürekli ateş ediyor. 1477 kare ölçüldü.
+
+| Ölçüm | Değer | Bütçe |
+|---|---|---|
+| Kare süresi, ortalama | 3,98 ms | 16,6 ms (60 kare/sn) |
+| Kare süresi, %95'lik | 4,86 ms | 16,6 ms → **altında** |
+| En kötü tek kare | 105,69 ms | Tek seferlik sıçrama (profil kaydı başlarken); %95'lik değeri etkilemiyor |
+| En pahalı iş | Betikler (Update), kare başına 0,48 ms | |
+| Sonrakiler | LateUpdate 0,13 ms · fizik 0,03 ms · FixedUpdate 0,02 ms · parçacıklar 0,02 ms · çöp toplama 0,01 ms | |
+| Bellek ayırma (GC) | Kare başına yaklaşık 156 KB | Aşağıdaki "İzlenecek" maddesine bakın |
+
+**Profil dosyası:** Otomatik test, en kalabalık anın profilini `profil_kartal_koyu.raw` dosyasına kaydediyor. Unity'de **Window → Analysis → Profiler → Load** ile açılır. Dosya yaklaşık 110 MB olduğu için projeye konmadı. Editörde **Hangar 01 → Bolum7 → Otomatik Play Kontrolu** her çalıştığında proje klasöründeki `Bolum7Checks/` altına yeniden yazılıyor. Ölçümün metin özeti, o anın ekran görüntüsü ve örnek bir kara kutu kaydı `Olcumler/` klasöründe duruyor.
+
+**Ölçüm koşulu:** Otomatik test, Unity Editor batch modu, öğrencinin bilgisayarı. Batch modda ekrana çizim ölçülmüyor; çizim çağrısı bu yüzden 0 görünüyor. Çizim maliyeti için oyunu Editor'de Play ile açın, **F3**'e basın ya da Profiler'ı açıp en kalabalık anda bir kayıt alın.
+
+### Nesne havuzu
+
+Bölüm 7'de oyuncu mermileri, düşman mermileri ve patlamalar bir havuzdan alınıyor; her atışta yeni nesne yaratılmıyor. En kalabalık anda ölçülenler:
+
+| Nesne | Önceden hazır | Kullanım | Yeni yaratılan |
+|---|---|---|---|
+| Oyuncu mermisi | 48 | 96 atış | **0** |
+| Düşman mermisi | 48 | 26 atış | **0** |
+| Patlama | 8 | 1 | **0** |
+
+Bir mermi 2 saniye yaşıyor ve oyuncu saniyede 16 mermi atıyor. Aynı anda en çok yaklaşık 32 oyuncu mermisi havada olduğu için 48 yeterli. Atış hızı artırılırsa havuz kendiliğinden büyür; oyun bozulmaz.
+
+### İzlenecek
+
+- **Bellek ayırma (kare başına yaklaşık 156 KB):** Kare bütçesini aşmıyor; çöp toplama kare başına 0,01 ms. Bunun büyük kısmı büyük olasılıkla her kare yeniden yazılan HUD metinlerinden geliyor; bu tahmin henüz doğrulanmadı. Profiler'daki **GC Alloc** sütunu kaynağı gösterir. Daha yavaş bir bilgisayarda takılma görülürse ilk bakılacak yer burası.
+
+---
+
+## 2 · Oyun testinden sonra doldurulacaklar
+
+**Veri nereden alınır:**
+- Oyun içinde **Esc → KARA KUTU** (harita, ısı haritası, sayılar), ya da
+- Editörde **Hangar 01 → Bolum7 → Kara Kutu Raporu** (`KaraKutuRaporu.md`, `IsiHaritasi.png`, `VurulmaNoktalari.png`),
+- `OyunTesti/GozlemFormu_P01..P03.md` (gözlem notları).
+
+**Test bilgileri:**
+
+| | |
+|---|---|
+| Test tarihi | |
+| Oyuncu sayısı | (en az 3) |
+| Toplam oturum (Kara Kutu Raporu) | |
+| Bitirme oranı | |
+| Kazanma oranı | |
+
+### 2.1 · Kartal Nişanı itibar eşiği (madde 6)
+
+İtibar hesabı: `durdurulan gemi × 25 + düşürülen avcı × 15 − karaya çıkan tank × 10 + zafer 100`.
+
+| | |
+|---|---|
+| Eski değer | `nisanEsigi = 600` |
+| Veri: itibar (ortalama · medyan · en düşük · en yüksek) | |
+| Veri: kaç oyuncu eşiğe ulaştı? | |
+| Gözlem formlarından ilgili not | |
+| **Yeni değer** | |
+| Neden | (örnek: "Medyan itibar X; eşik bunun Y katı olunca oyuncuların yaklaşık yarısı nişana ulaşıyor") |
+
+### 2.2 · Avcı saldırganlığı (madde 7)
+
+| Ayar | Eski değer | Yeni değer |
+|---|---|---|
+| `avciAtisAraligi` (iki atış arası, sn) | 0,3 | |
+| `avciSacilma` (derece) | 1,4 | |
+| `avciHasar` | 2 | |
+| `ayniAndaAvci` | 2 | |
+| `toplamAvci` | 4 | |
+| `avciGorusAcisi` (derece) | 50 | |
+
+| | |
+|---|---|
+| Veri: oturum başına vurulma | |
+| Veri: avcıdan gelen vurulma oranı | |
+| Veri: ısı haritasında vurulmaların yoğunlaştığı yer | |
+| Gözlem formlarından ilgili not | |
+| Neden | |
+
+### 2.3 · Değişiklikten sonra doğrulama
+
+Değişiklikten sonra aynı ölçümleri yeniden alın (en az bir oturum) ve buraya yazın:
+
+| | Önce | Sonra |
+|---|---|---|
+| Oturum başına vurulma | | |
+| İtibar medyanı | | |
+| Eşiğe ulaşan oyuncu | | |

@@ -1,0 +1,82 @@
+Actual Unity Play Mode: EventSystem button clicks, scenes, isolated PlayerPrefs and controlled mission-result fixtures. Not manual flights or built-executable quit testing.
+PASS: MainMenu is enabled Build scene0
+PASS: Startup scene0 opens proper Main Menu
+PASS: Fresh progress: Level1 available, Level2 locked at0/1110
+PASS: Clickable: Controls
+PASS: UI raycast reaches button: Controls
+PASS: Controls button opens actual flight/bomb instructions
+PASS: Clickable: Back
+PASS: UI raycast reaches button: Back
+PASS: Clickable: SelectLevel
+PASS: UI raycast reaches button: SelectLevel
+PASS: Level selection displays lock and progress
+PASS: Locked Level2 rejects both UI click and transition helper
+PASS: Clickable: Back
+PASS: UI raycast reaches button: Back
+PASS: Clickable: Start
+PASS: UI raycast reaches button: Start
+PASS: Start Game loads existing Rota4
+PASS: Successful Rota4 rewards370; threshold remains1110
+PASS: Repeated finish callbacks cannot award duplicate points
+PASS: Next Level hidden before unlock
+PASS: Clickable: Restart
+PASS: UI raycast reaches button: Restart
+PASS: Original Replay restarts Rota4 while preserving career
+PASS: Failed sortie photo score does not enter cumulative wallet
+PASS: Failure never offers Next Level
+PASS: Clickable: MainMenu
+PASS: UI raycast reaches button: MainMenu
+PASS: Result Main Menu button works and reloads saved progress
+PASS: Clickable: Reset
+PASS: UI raycast reaches button: Reset
+PASS: Reset first asks confirmation
+PASS: Clickable: Cancel
+PASS: UI raycast reaches button: Cancel
+PASS: Cancel reset preserves career
+PASS: Clickable: Reset
+PASS: UI raycast reaches button: Reset
+PASS: Clickable: Confirm
+PASS: UI raycast reaches button: Confirm
+PASS: Confirmed reset clears only career/unlock/reward keys
+PASS: Clickable: SelectLevel
+PASS: UI raycast reaches button: SelectLevel
+PASS: Clickable: Level1
+PASS: UI raycast reaches button: Level1
+PASS: Successful sortie cumulative points 370
+PASS: Next remains hidden below1110
+PASS: Clickable: MainMenu
+PASS: UI raycast reaches button: MainMenu
+PASS: Clickable: Start
+PASS: UI raycast reaches button: Start
+PASS: Successful sortie cumulative points 740
+PASS: Next remains hidden below1110
+PASS: Clickable: MainMenu
+PASS: UI raycast reaches button: MainMenu
+PASS: Clickable: Start
+PASS: UI raycast reaches button: Start
+PASS: Successful sortie cumulative points 1110
+PASS: Three successes unlock Level2 and show valid Next button
+PASS: Clickable: Next
+PASS: UI raycast reaches button: Next
+PASS: Unlocked Next loads intact Rota5 with two bombs and three guns
+PASS: Responsive cockpit and bomb camera preserved
+PASS: No nonexistent Next Level offered after Level2 failure
+PASS: Clickable: Restart
+PASS: UI raycast reaches button: Restart
+PASS: Original Level2 Replay resets mission/health/ammunition
+PASS: Level2 success preserves career and has Replay/Main Menu, no Next
+PASS: Clickable: MainMenu
+PASS: UI raycast reaches button: MainMenu
+PASS: Clickable: SelectLevel
+PASS: UI raycast reaches button: SelectLevel
+PASS: Menu reload retains unlocked Level2 and full progress
+PASS: Clickable: Level2
+PASS: UI raycast reaches button: Level2
+PASS: Unlocked level-selection button loads Level2
+PASS: Clickable: MainMenu
+PASS: UI raycast reaches button: MainMenu
+PASS: Clickable: Quit
+PASS: UI raycast reaches button: Quit
+PASS: Quit button invokes Application.Quit; Editor correctly remains running
+PASS: Isolated1110 reward saved for separate-process persistence test
+PASS: Actual student career keys untouched by isolated tests

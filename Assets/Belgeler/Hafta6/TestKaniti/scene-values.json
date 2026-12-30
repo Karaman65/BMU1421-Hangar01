@@ -1,0 +1,148 @@
+{
+  "Rota4": {
+    "sortieDuration": [
+      "240"
+    ],
+    "landingBonus": [
+      "30"
+    ],
+    "noDamageBonus": [
+      "40"
+    ],
+    "motorItisi": [
+      "2600",
+      "2600"
+    ],
+    "liftKatsayisi": [
+      "14",
+      "14"
+    ],
+    "maxPitchRate": [
+      "28",
+      "28"
+    ],
+    "maxRollRate": [
+      "65",
+      "65"
+    ],
+    "maxNoseDownAngle": [
+      "28",
+      "28"
+    ],
+    "baslangicSuresi": [],
+    "ikmalEkSuresi": [],
+    "enCokIkmal": [],
+    "ikmalBekleme": [],
+    "ikmalHizi": [],
+    "depoPuani": [],
+    "menzil": [
+      "120",
+      "250"
+    ],
+    "yarimAci": [
+      "35"
+    ],
+    "stallHizi": [
+      "16",
+      "16"
+    ],
+    "yakinsamaMesafesi": [],
+    "hasar": [],
+    "mermiHizi": [],
+    "mermiHasarCarpani": [],
+    "sadeceBomba": []
+  },
+  "Rota5": {
+    "sortieDuration": [
+      "240"
+    ],
+    "landingBonus": [
+      "30"
+    ],
+    "noDamageBonus": [
+      "40"
+    ],
+    "motorItisi": [
+      "2600",
+      "2600"
+    ],
+    "liftKatsayisi": [
+      "14",
+      "14"
+    ],
+    "maxPitchRate": [
+      "28",
+      "28"
+    ],
+    "maxRollRate": [
+      "65",
+      "65"
+    ],
+    "maxNoseDownAngle": [
+      "28",
+      "80"
+    ],
+    "baslangicSuresi": [
+      "180"
+    ],
+    "ikmalEkSuresi": [
+      "90"
+    ],
+    "enCokIkmal": [
+      "2"
+    ],
+    "ikmalBekleme": [
+      "3"
+    ],
+    "ikmalHizi": [
+      "3"
+    ],
+    "depoPuani": [
+      "100"
+    ],
+    "menzil": [
+      "1500",
+      "120",
+      "180",
+      "180",
+      "120",
+      "1500",
+      "250",
+      "1500",
+      "120"
+    ],
+    "yarimAci": [
+      "35",
+      "35",
+      "35"
+    ],
+    "stallHizi": [
+      "16",
+      "16"
+    ],
+    "yakinsamaMesafesi": [
+      "200"
+    ],
+    "hasar": [
+      "25",
+      "25",
+      "12",
+      "25"
+    ],
+    "mermiHizi": [
+      "780"
+    ],
+    "mermiHasarCarpani": [
+      "0.6666667",
+      "0.6666667",
+      "0.6666667",
+      "0.6666667"
+    ],
+    "sadeceBomba": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ]
+  }
+}

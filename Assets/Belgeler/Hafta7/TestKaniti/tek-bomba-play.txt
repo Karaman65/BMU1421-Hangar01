@@ -1,0 +1,70 @@
+Actual Unity Play: real bomb prefab and swept collisions; controlled positions, no manual flight.
+PASS: Fresh scene resets one-hit bridge, case 0
+PASS: Actual swept impact: deck span 0 edge -1 -> Kopru_5
+PASS: One bomb collapses whole bridge: deck span 0 edge -1
+PASS: All three spans collapse once
+PASS: HUD displays1/1
+PASS: Fresh scene resets one-hit bridge, case 1
+PASS: Actual swept impact: deck span 0 edge 1 -> Kopru_5
+PASS: One bomb collapses whole bridge: deck span 0 edge 1
+PASS: All three spans collapse once
+PASS: HUD displays1/1
+PASS: Fresh scene resets one-hit bridge, case 2
+PASS: Actual swept impact: deck span 1 edge -1 -> Kopru_6
+PASS: One bomb collapses whole bridge: deck span 1 edge -1
+PASS: All three spans collapse once
+PASS: HUD displays1/1
+PASS: Fresh scene resets one-hit bridge, case 3
+PASS: Actual swept impact: deck span 1 edge 1 -> Kopru_6
+PASS: One bomb collapses whole bridge: deck span 1 edge 1
+PASS: All three spans collapse once
+PASS: HUD displays1/1
+PASS: Fresh scene resets one-hit bridge, case 4
+PASS: Actual swept impact: deck span 2 edge -1 -> Kopru_7
+PASS: One bomb collapses whole bridge: deck span 2 edge -1
+PASS: All three spans collapse once
+PASS: HUD displays1/1
+PASS: Fresh scene resets one-hit bridge, case 5
+PASS: Actual swept impact: deck span 2 edge 1 -> Kopru_7
+PASS: One bomb collapses whole bridge: deck span 2 edge 1
+PASS: All three spans collapse once
+PASS: HUD displays1/1
+PASS: Fresh scene resets one-hit bridge, case 6
+PASS: Exactly six connected piers
+PASS: Actual swept impact: Pier_Kopru_5_1 -> Pier_Kopru_5_1
+PASS: One bomb collapses whole bridge: Pier_Kopru_5_1
+PASS: All three spans collapse once
+PASS: HUD displays1/1
+PASS: Fresh scene resets one-hit bridge, case 7
+PASS: Exactly six connected piers
+PASS: Actual swept impact: Pier_Kopru_5_-1 -> Pier_Kopru_5_-1
+PASS: One bomb collapses whole bridge: Pier_Kopru_5_-1
+PASS: All three spans collapse once
+PASS: HUD displays1/1
+PASS: Fresh scene resets one-hit bridge, case 8
+PASS: Exactly six connected piers
+PASS: Actual swept impact: Pier_Kopru_6_1 -> Pier_Kopru_6_1
+PASS: One bomb collapses whole bridge: Pier_Kopru_6_1
+PASS: All three spans collapse once
+PASS: HUD displays1/1
+PASS: Fresh scene resets one-hit bridge, case 9
+PASS: Exactly six connected piers
+PASS: Actual swept impact: Pier_Kopru_6_-1 -> Pier_Kopru_6_-1
+PASS: One bomb collapses whole bridge: Pier_Kopru_6_-1
+PASS: All three spans collapse once
+PASS: HUD displays1/1
+PASS: Fresh scene resets one-hit bridge, case 10
+PASS: Exactly six connected piers
+PASS: Actual swept impact: Pier_Kopru_7_1 -> Pier_Kopru_7_1
+PASS: One bomb collapses whole bridge: Pier_Kopru_7_1
+PASS: All three spans collapse once
+PASS: HUD displays1/1
+PASS: Fresh scene resets one-hit bridge, case 11
+PASS: Exactly six connected piers
+PASS: Actual swept impact: Pier_Kopru_7_-1 -> Pier_Kopru_7_-1
+PASS: One bomb collapses whole bridge: Pier_Kopru_7_-1
+PASS: All three spans collapse once
+PASS: HUD displays1/1
+PASS: Fresh scene resets one-hit bridge, case 12
+PASS: Actual swept impact: river miss -> NightRiver
+PASS: Miss away from bridge does not count

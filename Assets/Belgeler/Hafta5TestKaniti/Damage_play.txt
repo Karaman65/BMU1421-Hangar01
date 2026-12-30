@@ -1,0 +1,218 @@
+Actual Unity Play Mode controlled collider/projectile fixtures. Not manual flight or audio listening.
+PASS: Bullet-destructible defaults and gun convergence
+PASS: Swept collision reached Ucaksavar
+PASS: Swept collision reached Ucaksavar
+PASS: Swept collision reached Ucaksavar
+PASS: Swept collision reached Ucaksavar
+PASS: Swept collision reached Ucaksavar
+PASS: Swept collision reached Ucaksavar
+PASS: Swept collision reached Ucaksavar
+PASS: Swept collision reached Ucaksavar
+PASS: Swept collision reached Ucaksavar
+PASS: AA survives nine real hits at12 HP
+PASS: Swept collision reached Ucaksavar
+PASS: Tenth AA hit disables weapon/sensors, one full explosion
+PASS: Swept collision reached Ucaksavar
+PASS: Wreck/repeated projectile cannot duplicate damage or explosion
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Depot survives12 confirmed hits,4 HP
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Thirteenth depot hit: one destruction/100 points/objective
+PASS: No duplicate score or target explosion from repeated damage
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Bomb-only depot blocks15 actual bullet hits and hit confirmation
+PASS: Actual bomb immediately destroys strict depot; existing bomb explosion only
+PASS: Swept collision reached Surface fixture Toprak
+PASS: Surface selection and actual point/normal: Toprak
+PASS: Swept collision reached Surface fixture Kaya
+PASS: Surface selection and actual point/normal: Kaya
+PASS: Swept collision reached Surface fixture Metal
+PASS: Surface selection and actual point/normal: Metal
+PASS: Swept collision reached Surface fixture Su
+PASS: Surface selection and actual point/normal: Su
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: Swept collision reached Cube
+PASS: 100 consecutive physical hits remain capped at12 pooled effects
+PASS: Pooled impacts clean up after lifetime
+PASS: Existing mission/bombs/resupply/restart regression suite
+PASS: MainMenu both levels remain freely selectable
+PASS: Menu loads fresh Rota5 default bullet-destructible mode
+PASS: Actual F hold automatic fire
+PASS: Bright tracer still matches actual trajectory
+PASS: Release F stops fire
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_01
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_02
+PASS: Swept collision reached MuhimmatDeposu_03
+PASS: Swept collision reached MuhimmatDeposu_03
+PASS: Swept collision reached MuhimmatDeposu_03
+PASS: Swept collision reached MuhimmatDeposu_03
+PASS: Swept collision reached MuhimmatDeposu_03
+PASS: Swept collision reached MuhimmatDeposu_03
+PASS: Swept collision reached MuhimmatDeposu_03
+PASS: Swept collision reached MuhimmatDeposu_03
+PASS: Swept collision reached MuhimmatDeposu_03
+PASS: Swept collision reached MuhimmatDeposu_03
+PASS: Swept collision reached MuhimmatDeposu_03
+PASS: Swept collision reached MuhimmatDeposu_03
+PASS: Swept collision reached MuhimmatDeposu_03
+PASS: Swept collision reached MuhimmatDeposu_04
+PASS: Swept collision reached MuhimmatDeposu_04
+PASS: Swept collision reached MuhimmatDeposu_04
+PASS: Swept collision reached MuhimmatDeposu_04
+PASS: Swept collision reached MuhimmatDeposu_04
+PASS: Swept collision reached MuhimmatDeposu_04
+PASS: Swept collision reached MuhimmatDeposu_04
+PASS: Swept collision reached MuhimmatDeposu_04
+PASS: Swept collision reached MuhimmatDeposu_04
+PASS: Swept collision reached MuhimmatDeposu_04
+PASS: Swept collision reached MuhimmatDeposu_04
+PASS: Swept collision reached MuhimmatDeposu_04
+PASS: Swept collision reached MuhimmatDeposu_04
+PASS: Four depots destroyed by real bullet collisions: mission success400 points, bombs untouched

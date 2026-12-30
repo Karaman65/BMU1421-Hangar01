@@ -1,0 +1,40 @@
+Actual Unity Play Mode with controlled physics/mission fixtures. No manual flight.
+PASS: Three lights/two AA/three bridge spans
+PASS: Initial3 health/2 bombs/night
+PASS: Night scene registered in Build Profile
+PASS: 1200m world-space beam dimensions
+PASS: Legacy terrain is inactive and cannot intercept bombs
+PASS: Cockpit UI actually enabled
+PASS: Actual input-driven runway takeoff at night
+PASS: Beam keeps world scale while pitching
+PASS: Searchlight cone illuminates aircraft
+PASS: Placed hill provides real AA cover
+PASS: Illuminated aircraft permits existing AA targeting
+PASS: Existing AA creates real260m/s projectile
+PASS: Terrain-layer obstacle occludes searchlight
+PASS: High-altitude three-cloud concealment rule
+PASS: Existing343m/s sound history feeds lights
+PASS: Release real bomb using existing two-rack load
+BOMB release=(3102.65, 155.70, 200.12) velocity=(0.00, 0.00, 0.00) bridge=(3100.00, 25.00, 200.00) enabled=True adapter=True
+BOMB HIT Kopru_6 at (3102.65, 35.00, 200.12) bridgeParent=True count=1
+PASS: First actual Euler/swept bomb hit leaves bridge intact
+PASS: Same bomb cannot count twice
+PASS: Release real bomb using existing two-rack load
+BOMB release=(2747.35, 155.70, 450.12) velocity=(0.00, 0.00, 0.00) bridge=(3100.00, 25.00, 200.00) enabled=True adapter=True
+PASS: Two real bombs consume load
+PASS: Ground resupply restores2 and never adds time
+PASS: Staying at base cannot repeat resupply
+PASS: Release real bomb using existing two-rack load
+BOMB release=(3102.65, 155.70, 200.12) velocity=(0.00, 0.00, 0.00) bridge=(3100.00, 25.00, 200.00) enabled=True adapter=True
+BOMB HIT Kopru_6 at (3102.65, 35.00, 200.12) bridgeParent=True count=2
+BOMB HIT Zemin at (2747.35, 0.00, 450.12) bridgeParent=False count=2
+PASS: Second actual hit collapses bridge into9 physics pieces
+PASS: Bridge destruction alone is not mission success
+PASS: Bridge destroyed plus low safe runway return wins
+PASS: Replay resets bridge, health, bomb load and timer
+PASS: 180s dawn disables lights, AA visibility no longer requires light
+PASS: 270s deadline fails and shows real result screen
+PASS: Existing health death stops mission
+PASS: Main menu retains freely selectable previous levels
+PASS: Third level button clickable
+PASS: MainMenu Level3 loads correct scene

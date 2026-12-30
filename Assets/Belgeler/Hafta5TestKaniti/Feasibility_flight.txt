@@ -1,0 +1,22 @@
+Actual Unity Play Mode; scripted INPUT-ONLY pilot, not human gameplay. Enemy guns/crash/health and saved flight physics remain enabled. TimeScale4; fixedDeltaTime unchanged.
+CONTACT t=0.088; object=Asphalt; relativeSpeed=0.118; y=0.182
+ATTACK_LANE t=25.208; x=-260; position=(-298.53, 78.84, -188.18)
+FLIGHT_DROP t=53.059; target=1; port=BombMount_L; AGL=135.255; expectedImpact=(-253.77, 1.39, 429.00)
+FLIGHT_DROP t=62.556; target=2; port=BombMount_R; AGL=125.322; expectedImpact=(-262.74, 12.41, 709.00)
+CONTACT t=164.648; object=Asphalt; relativeSpeed=15.633; y=0.344
+CONTACT t=164.668; object=Asphalt; relativeSpeed=15.533; y=0.330
+CONTACT t=164.968; object=Asphalt; relativeSpeed=13.397; y=0.185
+REAL_RESUPPLY t=169.168; count=1; ammo=2; remaining=100.832; speed=0.000; grounded=True
+ATTACK_LANE t=196.368; x=260; position=(303.10, 86.76, -185.50)
+FLIGHT_DROP t=224.546; target=3; port=BombMount_L; AGL=135.209; expectedImpact=(259.08, 1.78, 429.00)
+FLIGHT_DROP t=234.143; target=4; port=BombMount_R; AGL=119.440; expectedImpact=(257.46, 18.36, 709.00)
+TRIAL initialLimit=180; actualPlay=true; inputOnly=true; finished=True; won=True; elapsed_s=239.086; remaining_s=30.914; depots=4/4; resupply=1; health=100; score=400; bombsDropped=4; takeoff_s=4.911; maxY_m=137.920; verticalVelocityMin_mps=-3.755; verticalVelocityMax_mps=4.565; maxBank_deg=31.538; maxCameraRoll_deg=0.015; propMoved=True; contacts=4; reason=TÜM MÜHİMMAT DEPOLARI İMHA EDİLDİ
+CONTACT t=0.004; object=Asphalt; relativeSpeed=0.000; y=0.211
+CONTACT t=0.004; object=Asphalt; relativeSpeed=0.000; y=0.211
+CONTACT t=0.124; object=Asphalt; relativeSpeed=0.117; y=0.182
+ATTACK_LANE t=25.165; x=-260; position=(-298.37, 78.69, -188.04)
+FLIGHT_DROP t=52.997; target=1; port=BombMount_L; AGL=135.435; expectedImpact=(-253.75, 1.20, 429.00)
+FLIGHT_DROP t=62.495; target=2; port=BombMount_R; AGL=125.508; expectedImpact=(-262.74, 12.22, 709.00)
+TRIAL initialLimit=150; actualPlay=true; inputOnly=true; finished=True; won=False; elapsed_s=150.000; remaining_s=0.000; depots=2/4; resupply=0; health=100; score=200; bombsDropped=2; takeoff_s=4.887; maxY_m=137.740; verticalVelocityMin_mps=-3.755; verticalVelocityMax_mps=4.569; maxBank_deg=31.524; maxCameraRoll_deg=0.012; propMoved=True; contacts=3; reason=SÜRE DOLDU
+SCORE_RACK_FIXTURES PASS; actual release points, depot points once, score in UI, reset through real scene reload; controlled positioning, not route flight.
+RESTORED True: saved180s, score0, two bombs, health100, three guns, active flight and dynamic physics. No scene was saved from Play.

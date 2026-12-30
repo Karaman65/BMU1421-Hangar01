@@ -1,0 +1,43 @@
+<b>NU.D.36 · HANGAR 01</b>   sürüm 1.0.0 · Windows · klavye ve fare
+Yapım: BMU1421 Oyun Tasarımı dersi öğrenci projesi, 2026
+
+<b><color=#F2CC80>HAZIR VARLIKLAR</color></b>  (bu projenin dışında yapılmış olanlar)
+
+<b>Unity 6 oyun motoru</b> (6000.3.22f1)
+   Yapımcı: Unity Technologies · Lisans: Unity Editor Yazılım Koşulları (Unity Personal)
+
+<b>Universal Render Pipeline</b> paketi (17.3.0) · görüntü işleme
+   Yapımcı: Unity Technologies · Lisans: Unity Companion License
+
+<b>Input System</b> paketi (1.20.0) · klavye, fare ve oyun kolu girdisi
+   Yapımcı: Unity Technologies · Lisans: Unity Companion License
+
+<b>Unity UI</b> paketi (2.0.0) · menüler ve gösterge yazıları
+   Yapımcı: Unity Technologies · Lisans: Unity Companion License
+
+<b>LegacyRuntime yazı tipi</b> · bütün arayüz yazıları
+   Yapımcı: Unity Technologies (Unity ile gelen yerleşik yazı tipi) · Lisans: Unity ile birlikte dağıtılır
+
+<b>Kokpit arayüz görselleri</b> (10 görsel: kokpit çerçevesi, gösterge yüzü ve ibresi, gaz kolu, pusula şeridi, hedef işaretleri, düğme durumları, puan kâğıdı, kıyı arka planı)
+   Kaynak: proje sahibinin sağladığı referans görseller · Yapımcı: BİLİNMİYOR · Lisans: BİLİNMİYOR
+   Kayıt: Assets/Belgeler/ASSET-LISANS.md. Yapımcı ve lisans bilgisi bulunana kadar bu görseller dağıtım için onaylı değildir.
+
+<b>Nu.D.36 uçak modeli</b> (Bölüm 1)
+   Kaynak: projenin önceki bir aşamasında Blender ile üretildi · Yapımcı ve lisans kaydı: EKSİK
+
+<b><color=#F2CC80>BU PROJEDE ÜRETİLENLER</color></b>  (lisans: kendi çalışmamız)
+
+Hurricane Mk IIB esinli uçak modeli ve kamuflaj dokusu · Blender betiğiyle üretildi (Belgeler/HURRICANE_OZGUN_MODEL.md)
+Araziler (Kurşun Dağları, Kartal Geçidi) ve dokuları · Perlin gürültüsüyle kodla üretildi
+Tren, ray hattı, viyadük, tank, uçaksavar, düşman uçağı, çıkarma gemisi, kara tankı · Unity temel şekilleriyle kodla kuruldu
+Duman, patlama ve namlu parlaması dokuları · kodla üretildi
+Bütün sesler ve müzik (motor, ateş, patlama, uyarı, dört katmanlı müzik) · kodla sentezlendi
+Dost ve düşman işaretleri (bakır üçgen, gri altıgen) · kodla çizildi
+
+<b><color=#F2CC80>ETİK SINIR</color></b>
+Oyunda insan görünmez: vurulan her şey araç ve malzemedir.
+Gerçek bir devletin bayrağı, arması ya da siyasi sembolü yoktur.
+Sivil hedef yoktur; dünya ve cepheler kurgudur. Sayılar denge değeridir, tarihsel veri değildir.
+Hesap açtırılmaz; ilerleme yalnız bu bilgisayarda durur. Bölüm 7'deki olay kaydı oyuncuya sorulduktan sonra başlar, kişiye bağlanmaz.
+
+Esc ya da GERİ ile kapağa dön.

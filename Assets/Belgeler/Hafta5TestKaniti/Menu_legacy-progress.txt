@@ -1,0 +1,1 @@
+Existing unmodified player career points=300; historical source of old credits is not recorded by the legacy wallet.

@@ -1,0 +1,45 @@
+Unity Play Mode controlled experiments; NOT manual gameplay.
+SOUND distance_m=343; recedingSpeed_mps=0; calculatedDelay_s=1.000000; measuredDelay_s=1.000000; positionError_m=0.000000; calculatedPositionError_m=0.000000
+PASS 343m/s interpolated retarded-time fixture
+SOUND distance_m=343; recedingSpeed_mps=30; calculatedDelay_s=0.919571; measuredDelay_s=0.919575; positionError_m=27.585940; calculatedPositionError_m=27.587130
+PASS 343m/s interpolated retarded-time fixture
+SOUND distance_m=343; recedingSpeed_mps=60; calculatedDelay_s=0.851117; measuredDelay_s=0.851118; positionError_m=51.066410; calculatedPositionError_m=51.067000
+PASS 343m/s interpolated retarded-time fixture
+SOUND distance_m=686; recedingSpeed_mps=0; calculatedDelay_s=2.000000; measuredDelay_s=2.000000; positionError_m=0.000000; calculatedPositionError_m=0.000000
+PASS 343m/s interpolated retarded-time fixture
+SOUND distance_m=686; recedingSpeed_mps=30; calculatedDelay_s=1.839142; measuredDelay_s=1.839143; positionError_m=55.173830; calculatedPositionError_m=55.174260
+PASS 343m/s interpolated retarded-time fixture
+SOUND distance_m=686; recedingSpeed_mps=60; calculatedDelay_s=1.702233; measuredDelay_s=1.702237; positionError_m=102.134800; calculatedPositionError_m=102.134000
+PASS 343m/s interpolated retarded-time fixture
+SOUND distance_m=1029; recedingSpeed_mps=0; calculatedDelay_s=3.000000; measuredDelay_s=3.000000; positionError_m=0.000000; calculatedPositionError_m=0.000000
+PASS 343m/s interpolated retarded-time fixture
+SOUND distance_m=1029; recedingSpeed_mps=30; calculatedDelay_s=2.758713; measuredDelay_s=2.758712; positionError_m=82.761720; calculatedPositionError_m=82.761400
+PASS 343m/s interpolated retarded-time fixture
+SOUND distance_m=1029; recedingSpeed_mps=60; calculatedDelay_s=2.553350; measuredDelay_s=2.553349; positionError_m=153.201200; calculatedPositionError_m=153.201000
+PASS 343m/s interpolated retarded-time fixture
+SOUND lateral: distance_m=600; speed_mps=85; simpleDelay_s=1.749271; simpleError_m=148.688000; exactRetardedDelay_s=1.805592; measuredDelay_s=1.805591; measuredError_m=153.474600; exactError_m=153.475300
+PASS Handout600m/85mps lateral fixture agrees with retarded position, not static-distance approximation
+PASS Acoustic throttle cutoff
+PASS Acoustic range cutoff
+PROJECTILE speed=260m/s; dt=0.02s; measuredStep_m=5.2000; targetDepth_m=4.8; discreteEndpointHit=False; sweptHealth=75/100
+PASS 5.2m swept hit vs4.8m endpoint miss
+PASS Solid wall blocks actual LOS
+LOS synthetic10s_at60Hz: normalCalls=600; fiveHzCalls=50; normalCpu_ms=0.5085; fiveHzCpu_ms=0.0425; normalStaleFrames=0; fiveHzStaleFrames=10; normalWallReaction_s=0.0000; fiveHzWallReaction_s=0.0833
+PASS 5Hz scheduling reduces checks with measured stale visibility
+BOMB angle_deg=30; AGL_m=150; speed_mps=85; predictedFlight_s=2.6887; impactStep_s=2.7000; range_m=197.9805; predictionError_m=0.000000; HUDvalid=False
+PASS Angle fixture 30deg impact/prediction/HUD
+BOMB angle_deg=50; AGL_m=150; speed_mps=85; predictedFlight_s=1.9995; impactStep_s=2.0000; range_m=109.2480; predictionError_m=0.000000; HUDvalid=True
+PASS Angle fixture 50deg impact/prediction/HUD
+BOMB angle_deg=80; AGL_m=150; speed_mps=85; predictedFlight_s=1.6336; impactStep_s=1.6400; range_m=24.0898; predictionError_m=0.000000; HUDvalid=False
+PASS Angle fixture 80deg impact/prediction/HUD
+PROFILER guns=3; marker=Physics.Simulate; valid=True; sampledPhysicsSteps=100; nonzeroFrames=100; sampleBlocks=102; wall_s=2.062; mean_ms=0.175322; median_ms=0.173100; p95_ms=0.221000; targetDamageDuringSample=225; sameTerrain=true; spread0/acousticOff=TEMPORARY; no GPU/FPS claim
+PROFILER guns=8; marker=Physics.Simulate; valid=True; sampledPhysicsSteps=100; nonzeroFrames=100; sampleBlocks=105; wall_s=2.143; mean_ms=0.203360; median_ms=0.183900; p95_ms=0.315400; targetDamageDuringSample=600; sameTerrain=true; spread0/acousticOff=TEMPORARY; no GPU/FPS claim
+PASS Reused Phase3 Play tests
+PASS Reused Phase4 Play tests
+MISSION controlled=Phase5; win=True; missionClock_s=17.360; wallClock_s=6.342; resupplies=1; health=100; depots=4/4; bombsDropped=4; score=N/A(no Rota5 points API); reason=TÜM MÜHİMMAT DEPOLARI İMHA EDİLDİ
+MISSION controlled=Phase5; win=False; missionClock_s=360.000; wallClock_s=0.029; resupplies=2; health=100; depots=0/4; bombsDropped=6; score=N/A(no Rota5 points API); reason=SÜRE DOLDU
+MISSION controlled=Phase5; win=False; missionClock_s=0.058; wallClock_s=0.021; resupplies=0; health=0; depots=0/4; bombsDropped=0; score=N/A(no Rota5 points API); reason=UÇAK VURULDU
+MISSION controlled=Phase5; win=False; missionClock_s=0.041; wallClock_s=0.024; resupplies=0; health=100; depots=0/4; bombsDropped=0; score=N/A(no Rota5 points API); reason=ÇAKILDIN! — Controlled event integration test
+PASS Reused Phase5 Play tests
+PASS Runtime restored by scene reload:180s/3guns/spread6/2bombs/health100/4intact depots/flight enabled
+FEASIBILITY 180vs150: NOT TESTED in unassisted full flight. Controlled completion clock includes explicit clock advancement and fixture positioning; cannot establish route feasibility. SCORE: NOT IMPLEMENTED in Rota5; do not substitute Rota4 photo score.

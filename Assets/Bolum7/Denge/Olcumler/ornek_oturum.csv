@@ -1,0 +1,19 @@
+# NU.D.36 kara kutu · oturum bfe51c · bölüm 7 · tohum 89295 · biçim 1
+# kayıtta ad, e-posta ya da cihaz adı yok; oturum kimliği her uçuşta rastgele üretilir
+t;olay;x;z;y;ayrinti
+0.0;kalkis;-89;-2060;139;tohum=89295
+9.4;vuruldu;250;952;150;can=98,hasar=2,kaynak=avci
+12.0;vuruldu;250;952;150;can=96,hasar=2,kaynak=avci
+13.6;vuruldu;250;952;150;can=94,hasar=2,kaynak=avci
+13.8;vuruldu;250;952;150;can=92,hasar=2,kaynak=avci
+16.9;bomba;-344;1960;141;kilitli=-
+22.2;hedef;-341;1567;0;gemi,indirilen=0
+110.1;tank_cikti;363;572;0;karaya=1
+114.1;tank_cikti;363;572;0;karaya=2
+118.1;tank_cikti;363;572;0;karaya=3
+120.1;tank_cikti;-88;572;0;karaya=4
+124.1;hedef;-88;572;0;gemi,indirilen=1
+124.1;hedef;97;662;0;gemi,indirilen=0
+124.1;hedef;-337;594;0;gemi,indirilen=0
+124.1;hedef;288;1672;0;gemi,indirilen=0
+124.2;bolum_sonu;-1500;-200;900;tamam,GÖREV TAMAM — KIYI TUTULDU,itibar=185,karaya=4,durdurulan=5,vurulan_avci=0,sure=124,2

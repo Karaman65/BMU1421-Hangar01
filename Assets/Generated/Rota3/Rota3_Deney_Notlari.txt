@@ -1,0 +1,22 @@
+Bu boş alanları kendi Unity Play testimde dolduracağım.
+
+DELTATIME
+- 30 FPS, deltaTime yok:
+- 144 FPS, deltaTime yok:
+- 30 FPS, deltaTime var:
+- 144 FPS, deltaTime var:
+- Gözlem:
+
+UCUS YUMUSATMA
+- yumusatma = 1:
+- yumusatma = 20:
+- Tercihim:
+- Neden:
+
+KAMERA
+- Update davranışı:
+- LateUpdate davranışı:
+- yumusatma = 0.02:
+- yumusatma = 0.6:
+- Tercihim:
+- Neden:

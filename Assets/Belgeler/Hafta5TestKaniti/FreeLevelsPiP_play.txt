@@ -1,0 +1,32 @@
+Unity Play Mode automated input/scene/render tests. No manual flight.
+PASS: Both levels accessible at zero points
+PASS: No unlock progress UI
+PASS: Clickable Start
+PASS: Start defaults to Rota4
+PASS: Successful Rota4 Next visible at zero points
+PASS: Successful Rota4 Next visible at zero points
+PASS: Clickable SelectLevel
+PASS: Clickable Level1
+PASS: Level1 selection
+PASS: Clickable SelectLevel
+PASS: Clickable Level2
+PASS: Menu > selection > Level2 at zero points
+PASS: Menu entry: existing takeoff, two bombs, impact, fade, V, restart and mission tests
+PASS: Direct reload default enabled, camera dormant
+DEBUG B: remaining=1 mission=False control=True health=100 y=150,4729 keyboard=MenuPiPKeyboard drops=1
+PASS: Actual B input drops bomb and opens PiP
+PASS: Actual RenderTexture allocated actual-falling.png
+PASS: Automatic camera render without Camera.Render: 1353 colors actual-falling.png
+PASS: V disables camera
+PASS: V re-enable resumes already falling bomb
+PASS: Second B release tracked without second window
+PASS: Actual swept impact enters explosion view
+PASS: Actual RenderTexture allocated actual-impact.png
+PASS: Automatic camera render without Camera.Render: 3255 colors actual-impact.png
+PASS: Explosion particles active
+PASS: Actual RenderTexture allocated actual-smoke.png
+PASS: Automatic camera render without Camera.Render: 5156 colors actual-smoke.png
+PASS: 2.5-second hold then fade releases RT
+PASS: Restart restores PiP and subscriptions
+PASS: Return to menu destroys inset
+PASS: Actual saved scores and reward receipt unchanged

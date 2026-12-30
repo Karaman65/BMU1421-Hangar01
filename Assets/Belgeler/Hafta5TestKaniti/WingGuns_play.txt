@@ -1,0 +1,22 @@
+Unity Play Mode controlled firing/collision fixtures, not manual flight or audio listening.
+PASS: Two separate wing muzzles with flashes
+PASS: Original mission configuration retained
+PASS: B bombs and V inset bindings retained
+PASS: Holding real F produces continuous configured fire: 7
+PASS: Live forward tracer projectiles
+PASS: Both wing muzzles alternate
+PASS: Visible tracer and configured velocity
+PASS: F continues during dive/turn attitude
+PASS: Rounds follow current aircraft forward
+PASS: Actual firing emits visible muzzle particles
+PASS: Procedural gun audio source plays (not listened to)
+PASS: Release F stops firing
+PASS: 15.6m swept step hits thin target, ignores aircraft collider
+PASS: One projectile damages once
+PASS: Actual depot collision: no damage or bomb mission score
+PASS: Actual AA collider receives ten hits; weapon and sensors disabled
+PASS: AA destruction awards no score; bomb inventory/objectives unchanged
+PASS: Impact sparks/dust spawned
+PASS: Mission end prevents new fire
+PASS: Restart resets weapon and all AA health
+PASS: Existing bomb/damage/resupply/score/restart regression suite

@@ -1,0 +1,1 @@
+PASS: MainMenu startup, existing Rota4 success/failure and Rota5 results receive navigation footers only;1110 threshold; existing replay listeners and gameplay preserved.

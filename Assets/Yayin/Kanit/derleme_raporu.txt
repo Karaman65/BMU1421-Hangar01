@@ -1,0 +1,5 @@
+BAŞARILI
+sürüm 1.0.0 · yayın derlemesi · Windows 64 bit
+çıktı Derleme/NUD36_1.0.0_Windows/NUD36.exe
+boyut 149,4 MB · süre 37 sn · hata 0 · uyarı 486
+sahneler: MainMenu, Rota4, Rota5, Bolum3_Gece, Bolum4_KursunDaglari, Bolum5_KartalGecidi, Bolum6_Kokpit, Bolum7_Denge

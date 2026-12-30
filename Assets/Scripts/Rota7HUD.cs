@@ -1,0 +1,18 @@
+using UnityEngine;
+using UnityEngine.UI;
+public sealed class Rota7HUD:MonoBehaviour {
+ public Transform dinleyici;
+ public DalisGostergesi dalis;
+ public Rota7Gorev gorev;public SortieHUD kokpit;public Camera kamera;public GameObject sonuc;public Text baslik,aciklama,istatistik;public Button tekrar,menu;public RectTransform hedef;public Text hedefYazi;
+ void OnEnable(){gorev.Degisti+=Sonuc;tekrar.onClick.AddListener(Tekrar);menu.onClick.AddListener(Menu);}
+ void OnDisable(){if(gorev!=null)gorev.Degisti-=Sonuc;if(tekrar!=null)tekrar.onClick.RemoveListener(Tekrar);if(menu!=null)menu.onClick.RemoveListener(Menu);}
+ void Tekrar()=>gorev.Yeniden();void Menu()=>HangarAnaMenu.Yukle(HangarAnaMenu.MenuScene);
+ void Sonuc(){if(!gorev.Bitti)return;LateUpdate();sonuc.SetActive(true);sonuc.transform.SetAsLastSibling();baslik.text=gorev.Kazandi?"GÖREV TAMAM":"GÖREV BAŞARISIZ";aciklama.text="BÖLÜM 3 / BULUT KORİDORU";istatistik.text=$"{gorev.Neden}\n\nKöprü: {gorev.kopru.Isabet}/{gorev.kopru.gerekenIsabet}\nGörev süresi: {gorev.Sure:F1} s\nKalan can: {gorev.ucak.saglik.Can}/3\nİkmal: {gorev.IkmalSayisi}";Cursor.lockState=CursorLockMode.None;Cursor.visible=true;tekrar.Select();}
+ void LateUpdate(){if(dalis!=null){dalis.enabled=!gorev.Bitti;dalis.panel.gameObject.SetActive(!gorev.Bitti);if(gorev.Bitti)dalis.impact.gameObject.SetActive(false);}var f=gorev.ucus;float speed=f.Hiz*3.6f;kokpit.speedText.text=$"{speed:000}\n<size=13>km/h</size>";kokpit.altitudeText.text=$"{Mathf.Max(0,f.transform.position.y):0000}\n<size=13>METRE</size>";kokpit.throttleText.text=$"GAZ {f.Gaz*100:0}%";kokpit.speedNeedle.localEulerAngles=new Vector3(0,0,180-Mathf.Clamp01(speed/180)*270);kokpit.altitudeNeedle.localEulerAngles=new Vector3(0,0,180-Mathf.Clamp01(f.transform.position.y/1000)*270);kokpit.throttleKnob.anchoredPosition=new Vector2(0,Mathf.Lerp(-60,60,f.Gaz));float yaw=f.transform.eulerAngles.y;kokpit.headingText.text=$"{yaw:000}°";kokpit.compassTape.anchoredPosition=new Vector2(-yaw*2,0);
+ int s=Mathf.CeilToInt(gorev.Kalan);kokpit.timerText.text=$"{s/60:00}:{s%60:00}";kokpit.timerText.color=s<=10?Color.red:new Color(.2f,.18f,.12f);kokpit.missionText.fontSize=18;kokpit.missionText.text=$"KÖPRÜ {gorev.kopru.Isabet}/{gorev.kopru.gerekenIsabet}\nBOMBA {gorev.yuk.Kalan}/2";kokpit.scoreText.text=gorev.ucak.saglik.Can.ToString();
+ kokpit.prompt.text=gorev.kopru.Yikildi?"KÖPRÜ YIKILDI - PİSTE DÖN VE GÜVENLİ İN":gorev.yuk.Kalan==0?"İKMAL: BOŞ YÜKLE PİSTTE DUR - SÜRE EKLENMEZ":gorev.Gece?(gorev.isiklar[0].ses.Duyuyor?"SESİN DUYULDU - GAZI KES VEYA ROTANI DEĞİŞTİR":"GECE: IŞIKTAN KAÇ | B: BOMBA | V: BOMBA KAMERASI"):"ŞAFAK! UÇAKSAVARLAR IŞIKSIZ GÖRÜYOR";
+ kokpit.warning.gameObject.SetActive(!gorev.Bitti&&gorev.Isikta&&gorev.Gece);kokpit.warning.text="IŞILDAK TESPİTİ";kokpit.warning.color=new Color(1,.5f,.25f,.8f+.2f*Mathf.Sin(Time.time*5));
+ hedef.gameObject.SetActive(!gorev.Bitti);Marker(hedef,gorev.kopru.Yikildi?gorev.pist.position:gorev.kopru.transform.position+Vector3.up*25);hedefYazi.text=gorev.kopru.Yikildi?"ÜS / DÖNÜŞ":$"KÖPRÜ / {gorev.kopru.gerekenIsabet} BOMBA";Blip(kokpit.radarGun,dinleyici.position);Blip(kokpit.radarBase,gorev.pist.position);}
+ void Blip(RectTransform r,Vector3 point){Vector3 f=Vector3.ProjectOnPlane(gorev.ucus.transform.forward,Vector3.up);if(f.sqrMagnitude<.01f)f=Vector3.forward;var p=Quaternion.Inverse(Quaternion.LookRotation(f))*(point-gorev.ucus.transform.position);r.anchoredPosition=Vector2.ClampMagnitude(new Vector2(p.x,p.z)/1000*66,66);}
+ void Marker(RectTransform r,Vector3 p){var v=kamera.WorldToViewportPoint(p);if(v.z<0){v.x=1-v.x;v.y=.5f;}var size=((RectTransform)transform).rect.size;r.anchoredPosition=new Vector2((Mathf.Clamp(v.x,.2f,.8f)-.5f)*size.x,(Mathf.Clamp(v.y,.25f,.78f)-.5f)*size.y);}
+}

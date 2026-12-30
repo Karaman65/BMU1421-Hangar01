@@ -7,17 +7,17 @@ public class Radar : MonoBehaviour
     [Range(0f, 180f)] public float yarimAci = 35f;
     [Min(0f)] public float menzil = 120f;
 
-    public bool Goruyor { get; private set; }
+    public bool Goruyor { get; protected set; }
     // Positive: right, negative: left, zero: no lateral offset (or no target).
-    public float YanTaraf { get; private set; }
+    public float YanTaraf { get; protected set; }
 
-    private void Update()
+    protected virtual void Update()
     {
         Goruyor = HedefiKontrolEt(out float yanTaraf);
         YanTaraf = yanTaraf;
     }
 
-    private bool HedefiKontrolEt(out float yanTaraf)
+    protected virtual bool HedefiKontrolEt(out float yanTaraf)
     {
         yanTaraf = 0f;
         if (hedef == null) return false;
@@ -36,13 +36,13 @@ public class Radar : MonoBehaviour
         return mesafeKare <= etkinMenzil * etkinMenzil && gorusDot >= sinir;
     }
 
-    private void OnDisable()
+    protected virtual void OnDisable()
     {
         Goruyor = false;
         YanTaraf = 0f;
     }
 
-    private void OnDrawGizmos()
+    protected virtual void OnDrawGizmos()
     {
         Color oncekiRenk = Gizmos.color;
         Gizmos.color = Color.cyan;

@@ -1,0 +1,1 @@
+PASS: Rota5-only prefab; visual scale2; one integrator/damage subscriber; both rack references preserved; single render-only shake; no missing scene references.

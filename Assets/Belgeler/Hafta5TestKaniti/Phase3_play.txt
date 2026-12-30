@@ -1,0 +1,10 @@
+Actual Unity Play Mode; controlled fixtures, NOT player flight testing.
+PASS: 260 m/s x 0.02 s = 5.2 m
+PASS: Discrete endpoints skip a 4.8m target (0.2..5.0)
+PASS: Actual FixedUpdate sweep ignores shooter/trigger, hits aircraft layer2, applies25 via Saglik, destroys projectile
+PASS: Multiple aircraft colliders cannot produce repeat damage
+PASS: Visual target uses current aircraft position
+PASS: Actual TerrainCollider prevents visual targeting
+PASS: Acoustic-only target is interpolated delayed position
+PASS: No visual/acoustic detection means no firing target
+PASS: Instructor altitude bands, including 15/460 boundaries

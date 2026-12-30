@@ -1,0 +1,15 @@
+Actual Unity Play Mode controlled fixtures, NOT manual flight/dive testing.
+PASS: Prefab uses only one integrator; no Rigidbody or collider double simulation
+PASS: Semi-implicit Euler updates velocity BEFORE position
+PASS: HUD reads actual60deg/200m AGL and predicts impact
+PASS: 30deg dive is outside release window
+PASS: 119m AGL is outside release window
+PASS: 45deg /120m boundary accepted
+PASS: 70deg /260m boundary accepted
+PASS: Release inherits aircraft point velocity and consumes exactly one bomb
+PASS: Actual FixedUpdate trajectory matches discrete Euler closed form
+PASS: Actual impact agrees with same-physics prediction and fires once
+PASS: Isolated explosion damages test target once despite multiple colliders
+PASS: Capacity2 depletes; third release denied
+PASS: 260m/s bomb sweeps full >5.2m step and hits thin ground without tunneling
+PASS: HUD immediately shows depleted ammunition

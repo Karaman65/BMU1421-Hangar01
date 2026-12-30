@@ -1,0 +1,63 @@
+Automated Unity Play Mode greybox geometry/physics and input-driven flight. Not peer or manual test.
+PASS: Greybox root (3000,0,0)
+PASS: 2400x1800m plane
+PASS: Three200m bridge spans
+PASS: Three1200m static beams, no night AI
+PASS: Flight active; copied Rota5 mission/environment inactive
+PASS: 120m cube blocks30m ray but clears200m ray
+PASS: No missing script: GriKutu
+PASS: No missing script: Zemin
+PASS: No missing script: Nehir_5_0
+PASS: No missing script: Nehir_5_1
+PASS: No missing script: Nehir_5_2
+PASS: No missing script: Nehir_5_3
+PASS: No missing script: Nehir_5_4
+PASS: No missing script: Nehir_5_5
+PASS: No missing script: Nehir_5_6
+PASS: No missing script: Nehir_5_7
+PASS: No missing script: Nehir_5_8
+PASS: No missing script: Nehir_6_0
+PASS: No missing script: Nehir_6_1
+PASS: No missing script: Nehir_6_2
+PASS: No missing script: Nehir_6_3
+PASS: No missing script: Nehir_6_4
+PASS: No missing script: Nehir_6_5
+PASS: No missing script: Nehir_6_6
+PASS: No missing script: Nehir_6_7
+PASS: No missing script: Nehir_6_8
+PASS: No missing script: Nehir_7_0
+PASS: No missing script: Nehir_7_1
+PASS: No missing script: Nehir_7_2
+PASS: No missing script: Nehir_7_3
+PASS: No missing script: Nehir_7_4
+PASS: No missing script: Nehir_7_5
+PASS: No missing script: Nehir_7_6
+PASS: No missing script: Nehir_7_7
+PASS: No missing script: Nehir_7_8
+PASS: No missing script: Kopru_5
+PASS: No missing script: Kopru_6
+PASS: No missing script: Kopru_7
+PASS: No missing script: Tepe_A
+PASS: No missing script: Tepe_B
+PASS: No missing script: Tepe_C
+PASS: No missing script: Pist
+PASS: No missing script: Isildak_1
+PASS: No missing script: Isildak_1_Isin
+PASS: No missing script: Isildak_2
+PASS: No missing script: Isildak_2_Isin
+PASS: No missing script: Isildak_3
+PASS: No missing script: Isildak_3_Isin
+PASS: No missing script: Ucaksavar_1
+PASS: No missing script: Ucaksavar_1_Menzil
+PASS: No missing script: Ucaksavar_2
+PASS: No missing script: Ucaksavar_2_Menzil
+PASS: No missing script: Ses_Dinleyici
+PASS: No missing script: Ses_Menzili
+PASS: No missing script: Bulut_4_6
+PASS: No missing script: Bulut_5_6
+PASS: No missing script: Bulut_6_6
+PASS: No missing script: Rota_Ortu
+PASS: No missing script: Rota_Acik
+PASS: No missing script: Ikmal_Bolge
+PASS: Actual input-driven takeoff
+PASS: Actual input-driven bridge visit and runway return, no teleport

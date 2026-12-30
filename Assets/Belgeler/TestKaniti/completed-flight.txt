@@ -1,0 +1,1 @@
+elapsed=195.219;score=370;scripted physics pilot, not human observation
