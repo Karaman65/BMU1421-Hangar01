@@ -19,7 +19,7 @@ MonoBehaviour:
   zaferPuani: 100
   ayniAndaAvci: 2
   toplamAvci: 4
-  avciAtisAraligi: 0.45
-  avciHasar: 2
-  avciSacilma: 1.8
+  avciAtisAraligi: 1
+  avciHasar: 1
+  avciSacilma: 4
   avciGorusAcisi: 50

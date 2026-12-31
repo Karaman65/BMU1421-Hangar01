@@ -19,8 +19,9 @@ Yapım: BMU1421 Oyun Tasarımı dersi öğrenci projesi, 2026
    Yapımcı: Unity Technologies (Unity ile gelen yerleşik yazı tipi) · Lisans: Unity ile birlikte dağıtılır
 
 <b>Kokpit arayüz görselleri</b> (10 görsel: kokpit çerçevesi, gösterge yüzü ve ibresi, gaz kolu, pusula şeridi, hedef işaretleri, düğme durumları, puan kâğıdı, kıyı arka planı)
-   Kaynak: proje sahibinin sağladığı referans görseller · Yapımcı: BİLİNMİYOR · Lisans: BİLİNMİYOR
-   Kayıt: Assets/Belgeler/ASSET-LISANS.md. Yapımcı ve lisans bilgisi bulunana kadar bu görseller dağıtım için onaylı değildir.
+   Kaynak: BMU1421 Hafta 4 föyü, örnek arayüz görselleri · Yapımcı: Dr. Öğr. Üyesi Davut Arı (üretken görsel modeli, föydeki Prompt 01–10)
+   Lisans: ders materyali; föyde ayrı lisans yazmıyor, yalnız ders kapsamında kullanıldı
+   Değişiklik: arka plan temizlendi ve kırpıldı · Kayıt: Assets/Belgeler/ASSET-LISANS.md
 
 <b><color=#F2CC80>BU PROJEDE ÜRETİLENLER</color></b>  (lisans: kendi çalışmamız)
 

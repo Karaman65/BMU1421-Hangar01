@@ -289,6 +289,12 @@ public sealed class Bolum6Dogrulama : MonoBehaviour
         cam.targetTexture = null; genis.Release(); Destroy(genis);
         Yaz(okIndi >= 10 && hedefHizada >= 10 && enler.Count == 2 && orten.Count == 0, $"gemiler solda, ekran dışındayken yön oku ve hedef işareti dalış kâğıdını ve birbirini örtmüyor: ok {okSolda} kez solda, {okIndi} kez kâğıdın altındaki boşluğa indi; hedef işareti {hedefHizada} kez kâğıdın yanında; tuval eni {string.Join(" ve ", enler)}" + (orten.Count > 0 ? $"; ÖRTEN {orten.Count}: " + string.Join(", ", orten.Take(6)) : ""));
 
+        // görev sonu ekranı bölümün kendi adını yazar
+        yield return Yukle(Bolum6Menu.ScenePath);
+        var son6 = FindFirstObjectByType<Bolum5HUD>(); G.Bitir(true, "GÖREV TAMAM — KIYI TUTULDU"); yield return null; yield return null;
+        Yaz(son6.sonuc.activeInHierarchy && son6.aciklama.text == "BÖLÜM 6 / KOKPİT", $"Bölüm 6 görev sonu ekranının başlığı: '{son6.aciklama.text}'");
+        Foto("07_gorev_sonu");
+
         // Bölüm 5 değişmedi: kokpit katmanı yalnız Bölüm 6'da
         yield return Yukle(Bolum5Menu.ScenePath);
         var g5 = G;
@@ -296,6 +302,16 @@ public sealed class Bolum6Dogrulama : MonoBehaviour
         var kagit5 = FindFirstObjectByType<Bolum5HUD>().dalis.panel.rectTransform;
         Yaz(kagit5.anchorMin == new Vector2(0, .5f) && kagit5.anchorMax == new Vector2(0, .5f) && kagit5.pivot == new Vector2(.5f, .5f) && kagit5.anchoredPosition == new Vector2(480, 10) && kagit5.sizeDelta == new Vector2(320, 130),
             $"Bölüm 5'te dalış kâğıdı eski yerinde: sol ortada ({kagit5.anchoredPosition.x:0}, {kagit5.anchoredPosition.y:0})");
+
+        // avcılar gelip ateş ediyor ama neredeyse hiç vurmuyor (oyuncu 60 sn koyda, kaçmadan)
+        Vector3 yem = g5.FiloMerkezi + new Vector3(250, 150, 0); int can5 = g5.ucak.saglik.Can, atisTop = 0; var atislar = new System.Collections.Generic.Dictionary<Bolum5DusmanUcak, int>();
+        float a0 = Time.time; Time.timeScale = 3;
+        while (Time.time - a0 < 60) { Yerles(g5, yem, Vector3.forward); foreach (var a in g5.Ucaklar) if (a != null) atislar[a] = a.AtisSayisi; yield return null; }
+        Time.timeScale = 1; atisTop = atislar.Values.Sum(); int giden = can5 - g5.ucak.saglik.Can;
+        Yaz(atisTop >= 5 && giden <= 10, $"avcılar ateş etmeye devam ediyor ama neredeyse hiç vurmuyor: 60 sn'de {atislar.Count} avcı, {atisTop} atış, giden can {giden}/{can5}");
+
+        var son5 = FindFirstObjectByType<Bolum5HUD>(); g5.Bitir(true, "GÖREV TAMAM — KIYI TUTULDU"); yield return null; yield return null;
+        Yaz(son5.sonuc.activeInHierarchy && son5.aciklama.text == "BÖLÜM 5 / KARTAL GEÇİDİ", $"Bölüm 5 görev sonu ekranının başlığı: '{son5.aciklama.text}'");
 
         Yaz(hata == 0, $"TOPLAM: {hata} hata");
         File.WriteAllText(Klasor + "/done.txt", hata == 0 ? "PASS" : "FAIL " + hata);

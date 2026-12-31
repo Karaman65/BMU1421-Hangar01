@@ -4,11 +4,18 @@ Audit completion date: 2026-10-17; implementation began 2026-10-16 (Europe/Istan
 
 ## Known facts and missing facts
 
-The ten source PNGs were supplied by the user in `C:/Users/acer/Desktop/Hangar01/Week04References`. Its README identifies them as user-provided reference images. The original generator/model, original generation date, original prompt, author and license are **UNKNOWN**. The 2026-10-13 file timestamp is not evidence of creation or licensing. No CC license or commercial redistribution permission is assumed. License/provenance completion remains PENDING.
+The ten source PNGs were supplied by the user in `C:/Users/acer/Desktop/Hangar01/Week04References`. Their source was found on 2026-12-31: all ten are pixel-for-pixel identical to the sample interface images in the course's Week 4 sheet (compared on that date).
+
+- **Kaynak:** BMU1421 Hafta 4 föyü, örnek arayüz görselleri (`assets/img/ui/`): https://api.davut.tech/public/courses/fall/BMU1421/hafta-04-mekanikler-donguler-ve-sistem-tasarim/4.Hafta/index.html
+- **Yapımcı:** Dr. Öğr. Üyesi Davut Arı (üretken görsel modeli, föydeki Prompt 01–10)
+- **Lisans:** ders materyali; föyde ayrı lisans yazmıyor, yalnız ders kapsamında kullanıldı
+- **Değişiklik:** arka plan temizlendi ve kırpıldı
+
+The sheet does not name the image model or the generation date. No CC license or commercial redistribution permission is assumed.
 
 Known adaptation tools: Unity 6000.3.22f1, C# `Rota4ExperienceBuilder.Sprite` for cropping/background-alpha cleanup, and `Rota4ReconClaritySetup` for import settings. Those adaptations already existed before this audit; their exact original dates are not documented. On 2026-10-16, `Rota4FinalSetup` imported an unchanged copy of the coastal PNG for a native-sized briefing panel. No image generator was used for this task.
 
-Known user adaptation instruction (NOT an original image-generation prompt): "Use the individual reference images to build the actual Unity Rota4 interface ... separate functional HUD elements with animated needles, throttle, compass, mission counters, and target markers." Current instruction: preserve existing graphics, verify all ten categories, maintain transparency and separate moving elements. Original generation prompts are UNKNOWN for every row below.
+Known user adaptation instruction (NOT an original image-generation prompt): "Use the individual reference images to build the actual Unity Rota4 interface ... separate functional HUD elements with animated needles, throttle, compass, mission counters, and target markers." Current instruction: preserve existing graphics, verify all ten categories, maintain transparency and separate moving elements. The original generation prompts are Prompt 01–10 in the Week 4 sheet, in the same order as the rows below.
 
 Paths below are relative to `Assets/Generated/Rota4/Experience/`. Original PNG copies are in `SourceArt/`.
 
@@ -34,7 +41,7 @@ Paths below are relative to `Assets/Generated/Rota4/Experience/`. Original PNG c
 - Nu.D.36 uçak modeli (Bölüm 1) · bu projede Blender betiğiyle üretildi (blender/create_nu_d36.py) · kendi çalışmamız. (Nu_D36.fbx was made in this project with that Blender script and is our own work; the script is in the `blender` folder next to `Week04References`.)
 - LegacyRuntime.ttf is a Unity built-in font resource. Unity/package assets remain subject to their own package licenses; this document does not relicense them.
 
-Student follow-up: supply original generator/model, original dates/prompts, and license/rights evidence. Missing history is not marked PASS.
+Provenance of the ten images was completed on 2026-12-31 (see above). The image model's name and the generation date are not given in the sheet.
 
 ## Source SHA-256
 

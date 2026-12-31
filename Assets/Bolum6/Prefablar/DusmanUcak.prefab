@@ -304,9 +304,9 @@ MonoBehaviour:
   izKayipSuresi: 3
   tespitKayipSuresi: 4
   menzil: 420
-  atisAraligi: 0.45
-  sacilma: 1.8
-  hasar: 2
+  atisAraligi: 1
+  sacilma: 4
+  hasar: 1
   atisHizasi: 20
   hizadanCikis: 32
   nisanPayi: 0.6

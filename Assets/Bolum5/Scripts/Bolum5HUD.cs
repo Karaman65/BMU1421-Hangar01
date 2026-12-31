@@ -211,7 +211,7 @@ public sealed class Bolum5HUD : MonoBehaviour
         if (sonuc == null) return;
         sonuc.SetActive(true); sonuc.transform.SetAsLastSibling();
         if (baslik != null) baslik.text = gorev.Kazandi ? "GÖREV TAMAM" : gorev.Neden.StartsWith("KIYI") ? "KIYI DÜŞTÜ" : "VURULDUN";
-        if (aciklama != null) aciklama.text = "BÖLÜM 5 / KARTAL GEÇİDİ";
+        if (aciklama != null) aciklama.text = gorev.denge ? "BÖLÜM 7 / DENGE" : gorev.kokpit ? "BÖLÜM 6 / KOKPİT" : "BÖLÜM 5 / KARTAL GEÇİDİ";
         Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
         if (tekrar != null) tekrar.Select();
         SonucMetni();

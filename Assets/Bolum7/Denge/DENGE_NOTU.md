@@ -80,9 +80,9 @@ Bir mermi 2 saniye yaşıyor ve oyuncu saniyede 16 mermi atıyor. Aynı anda en 
 
 | Ayar | Eski değer | Yeni değer |
 |---|---|---|
-| `avciAtisAraligi` (iki atış arası, sn) | 0,3 | 0,45 |
-| `avciSacilma` (derece) | 1,4 | 1,8 |
-| `avciHasar` | 2 | 2 (değişmedi) |
+| `avciAtisAraligi` (iki atış arası, sn) | 0,3 | 0,3 → 0,45 → **1,0** |
+| `avciSacilma` (derece) | 1,4 | 1,4 → 1,8 → **4** |
+| `avciHasar` | 2 | 2 → **1** |
 | `ayniAndaAvci` | 2 | 2 (değişmedi) |
 | `toplamAvci` | 4 | 4 (değişmedi) |
 | `avciGorusAcisi` (derece) | 50 | 50 (değişmedi) |
@@ -93,7 +93,7 @@ Bir mermi 2 saniye yaşıyor ve oyuncu saniyede 16 mermi atıyor. Aynı anda en 
 | Veri: avcıdan gelen vurulma oranı | %100 (9 vurulmanın 9'u) |
 | Veri: ısı haritasında vurulmaların yoğunlaştığı yer | Kartal Koyu'nun orta hattı, kıyıya yakın taraf; geçitte %0 |
 | Gözlem formlarından ilgili not | |
-| Neden | Avcılar oyuncuyu çok çabuk vuruyordu. |
+| Neden | Avcılar oyuncuyu çok çabuk vuruyordu. İkinci değişikliğin nedeni: 0,45'le kendi uçuşlarımda avcılar hâlâ çok çabuk vuruyordu. |
 
 Veri satırları **1 uçuşa** dayanıyor: sürüm 1.0.0, eski avcı değerleri, `oturum_da653f.csv`. Kaynak: `Once/KaraKutuRaporu.md`, `Once/IsiHaritasi.png`. Tek uçuş olduğu için sayılar yalnız o uçuşu anlatır.
 
@@ -108,3 +108,5 @@ Değişiklikten sonra aynı ölçümleri yeniden alın (en az bir oturum) ve bur
 | Eşiğe ulaşan oyuncu | | |
 
 "Önce" sütunu aynı rapordan, **1 uçuştan** geliyor. Rapor oyuncuları ayırmadığı için "Eşiğe ulaşan oyuncu" boş bırakıldı.
+
+"Sonra" sütununa yalnız ikinci avcı değişikliğinden (ateş aralığı 1,0 sn, saçılma 4°, hasar 1; 31 Aralık 2026) sonraki uçuşlar girer. Bu değişiklikten önceki uçuşlar, 0,45 sn ile uçulanlar da dahil, "Sonra" verisi sayılmaz.

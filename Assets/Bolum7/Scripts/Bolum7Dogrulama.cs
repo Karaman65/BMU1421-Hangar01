@@ -95,9 +95,10 @@ public sealed class Bolum7Dogrulama : MonoBehaviour
         foreach (var u in g.Ucaklar) if (u != null) u.hasar = 0;
         // Koya geç; avcılar oyuncuyu vursun
         Vector3 bekle = g.FiloMerkezi + new Vector3(250, 150, 0);
-        foreach (var u in g.Ucaklar) if (u != null) u.hasar = 2;
+        // (denge değerleriyle avcı bilerek çok az vurur; burada kaydı sınamak için isabetli ateş ettirilir, sonra denge değerlerine dönülür)
+        foreach (var u in g.Ucaklar) if (u != null) { u.hasar = 2; u.atisAraligi = .3f; u.sacilma = 1; }
         t0 = Time.time; while (Time.time - t0 < 45 && g.ucak.saglik.Can > 92) { Yerles(g, bekle, Vector3.forward); yield return null; }
-        foreach (var u in g.Ucaklar) if (u != null) u.hasar = 0;
+        foreach (var u in g.Ucaklar) if (u != null) { u.hasar = 0; u.atisAraligi = g.dengeVerisi.avciAtisAraligi; u.sacilma = g.dengeVerisi.avciSacilma; }
         // Kilitle ve bombala: bomba + hedef olayı
         Bolum5Gemi gemi = null; Time.timeScale = 6; t0 = Time.time;
         while (gemi == null && Time.time - t0 < 120) { Yerles(g, new Vector3(-1500, 900, -200), Vector3.forward); foreach (var u in g.Ucaklar) if (u != null) u.hasar = 0; gemi = g.Gemiler.Where(x => x != null && x.Hal == Bolum5Gemi.Durum.Yaklasiyor && x.KiyiyaKalan > 350).OrderBy(x => x.KiyiyaKalan).FirstOrDefault(); yield return null; }
@@ -291,7 +292,7 @@ public sealed class Bolum7Dogrulama : MonoBehaviour
         hatalar.Clear(); int once = Bolum7KayitDosyasi.Yukle().itibar;
         kilitJson = Kilitle(yol); kilitCsv = Kilitle(csv);
         Bas(() => g.Bitir(true, "GÖREV TAMAM — KIYI TUTULDU")); yield return null; yield return null;
-        bool ekran = hud.sonuc.activeInHierarchy && hud.baslik.text == "GÖREV TAMAM" && g.ItibarPuani > 0 && hud.istatistik.text.Contains($"toplam {once + g.ItibarPuani} ");
+        bool ekran = hud.sonuc.activeInHierarchy && hud.baslik.text == "GÖREV TAMAM" && hud.aciklama.text == "BÖLÜM 7 / DENGE" && g.ItibarPuani > 0 && hud.istatistik.text.Contains($"toplam {once + g.ItibarPuani} ");
         bool sonBekliyor = kk.Bekleyen.Contains(";bolum_sonu;") && Bolum7KayitDosyasi.Yukle().itibar == once + g.ItibarPuani;
         int beklenen = once + g.ItibarPuani; Foto("08_kilitliyken_gorev_sonu");
         kilitCsv.Dispose();

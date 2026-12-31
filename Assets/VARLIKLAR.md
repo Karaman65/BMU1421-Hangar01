@@ -1,6 +1,20 @@
-# VARLIKLAR — Bölüm 4 · Kurşun Dağları
+# VARLIKLAR — Bölüm 1–3 ve ortak varlıklar
 
 Her asset bir satır: varlık, kaynak bağlantısı, lisans, değiştirdin mi, YZ ise araç ve istem (GDD §8).
+Bilgiler oyundaki KÜNYE ekranıyla aynıdır (`Assets/Yayin/Resources/Yayin/Kunye.txt`).
+
+| Varlık | Kaynak (adres) | Lisans | Değiştirdin mi? | YZ ise araç ve istem |
+|---|---|---|---|---|
+| Unity 6 oyun motoru (6000.3.22f1) | Unity Technologies | Unity Editor Yazılım Koşulları (Unity Personal) | Hayır | — |
+| Universal Render Pipeline paketi (17.3.0) | Unity Technologies | Unity Companion License | Hayır | — |
+| Input System paketi (1.20.0) | Unity Technologies | Unity Companion License | Hayır | — |
+| Unity UI paketi (2.0.0) | Unity Technologies | Unity Companion License | Hayır | — |
+| LegacyRuntime yazı tipi (bütün arayüz yazıları) | Unity Technologies, Unity ile gelen yerleşik yazı tipi | Unity ile birlikte dağıtılır | Hayır | — |
+| Kokpit arayüz görselleri (10 görsel: kokpit çerçevesi, gösterge yüzü ve ibresi, gaz kolu, pusula şeridi, hedef işaretleri, düğme durumları, puan kâğıdı, kıyı arka planı) | [BMU1421 Hafta 4 föyü, örnek arayüz görselleri](https://api.davut.tech/public/courses/fall/BMU1421/hafta-04-mekanikler-donguler-ve-sistem-tasarim/4.Hafta/index.html) · Yapımcı: Dr. Öğr. Üyesi Davut Arı · Kayıt: `Belgeler/ASSET-LISANS.md` | Ders materyali; föyde ayrı lisans yazmıyor, yalnız ders kapsamında kullanıldı | Evet: arka plan temizlendi ve kırpıldı | Üretken görsel modeli; istemler föydeki Prompt 01–10 |
+| Nu.D.36 uçak modeli (Bölüm 1) | Bu projede Blender betiğiyle üretildi (`blender/create_nu_d36.py`) | Kendi çalışmamız | — | — |
+| Hurricane Mk IIB esinli uçak modeli ve kamuflaj dokusu | Bu projede Blender betiğiyle üretildi (`Belgeler/HURRICANE_OZGUN_MODEL.md`) | Kendi çalışmamız | — | — |
+
+# VARLIKLAR — Bölüm 4 · Kurşun Dağları
 
 ## Şu anki durum
 
