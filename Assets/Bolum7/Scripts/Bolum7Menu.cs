@@ -24,6 +24,9 @@ public sealed class Bolum7Menu : MonoBehaviour
         var dugmeler = new[] { menu.bolum1, menu.bolum2, parent.Find("Level3")?.GetComponent<Button>(), parent.Find("Level4")?.GetComponent<Button>(), parent.Find("Level5")?.GetComponent<Button>(), parent.Find("Level6")?.GetComponent<Button>(), yedinci };
         float y = 312;
         foreach (var b in dugmeler) { if (b == null) continue; var r = b.GetComponent<RectTransform>(); r.sizeDelta = new Vector2(540, 74); r.anchoredPosition = new Vector2(0, y); y -= 82; }
+        // Sıfırlama Bölüm 7'yi de kapsar: onay penceresi bunu söyler
+        var uyari = menu.sifirlaOnay != null ? menu.sifirlaOnay.transform.Find("Paper/Warning") : null;
+        if (uyari != null) uyari.GetComponent<Text>().text = "Kariyer puanı ve Bölüm 7 ilerlemesi\n(itibar, oturum sayısı) sıfırlanır.\nBölümler açık kalır.\nBu işlem geri alınamaz.";
     }
 
     void LateUpdate()

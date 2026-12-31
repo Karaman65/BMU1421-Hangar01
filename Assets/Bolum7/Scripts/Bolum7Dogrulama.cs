@@ -1,9 +1,11 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.Profiling;
 using UnityEngine.SceneManagement;
@@ -15,11 +17,12 @@ public sealed class Bolum7Dogrulama : MonoBehaviour
 {
     public static string Klasor = "Bolum7Checks";
     readonly StringBuilder log = new StringBuilder();
-    int hata; float muzik0, efekt0, sarsinti0;
+    int hata; float muzik0, efekt0, sarsinti0; string gercekKayit;
 
     void Awake() { DontDestroyOnLoad(gameObject); Directory.CreateDirectory(Klasor); }
     void Start()
     {
+        gercekKayit = GercekKayit();
         muzik0 = Bolum6Ayarlar.Muzik; efekt0 = Bolum6Ayarlar.Efekt; sarsinti0 = Bolum6Ayarlar.Sarsinti;
         foreach (var d in new[] { "KaraKutu", "Kayit" }) { var p = Path.Combine(Klasor, d); if (Directory.Exists(p)) Directory.Delete(p, true); }
         Bolum7KaraKutu.Klasor = Path.GetFullPath(Path.Combine(Klasor, "KaraKutu"));
@@ -73,8 +76,11 @@ public sealed class Bolum7Dogrulama : MonoBehaviour
             Yaz(satir.Length == 4 && yanlis.Length == 0, yanlis.Length == 0 ? "derleme listesindeki 4 sahnenin GUID'i .meta dosyalarıyla aynı (H-01, H-04)" : "derleme listesinde eski GUID: " + string.Join(" | ", yanlis));
         }
         var onamYazi = hud.Onam != null ? string.Join(" ", hud.GetComponentsInChildren<Text>(true).Where(t => t.transform.IsChildOf(hud.transform) && t.GetComponentInParent<Bolum7Onam>() != null && t.gameObject.activeInHierarchy).Select(t => t.text)) : "";
-        Yaz(hud.Onam != null && hud.Onam.Acik && Time.timeScale == 0 && !kk.Kaydediyor && !Directory.Exists(Bolum7KaraKutu.Klasor) && onamYazi.Contains("kaydedilir") && onamYazi.Contains("Ad, e-posta ya da cihaz adı kaydedilmez"),
+        Yaz(hud.Onam != null && hud.Onam.Acik && Time.timeScale == 0 && !kk.Kaydediyor && !Directory.Exists(Bolum7KaraKutu.Klasor) && onamYazi.Contains("kaydedilir"),
             "kayıt başlamadan oyuncuya ne kaydedildiği söyleniyor; karar verilene kadar oyun duruyor ve hiçbir şey yazılmıyor");
+        string onamMd = File.ReadAllText("Assets/Bolum7/Denge/OyunTesti/ONAM.md"); bool onamSigiyor = OnamSigiyor(hud.Onam, out string onamRapor);
+        bool soz = new[] { "Kara kutu dosyasına ad, e-posta ya da cihaz adı yazılmaz; dosya yalnız bu bilgisayarda durur.", "Unity motoru kendi teknik istatistiğini ayrıca toplar, onda bilgisayar adı geçebilir." }.All(c => onamYazi.Contains(c) && onamMd.Contains(c));
+        Yaz(soz && !Regex.IsMatch(onamYazi + onamMd, "cihaz adı kaydedilmez|cihaz adın") && onamSigiyor, "onam ekranı ve ONAM.md yalnız kara kutu dosyası için söz veriyor, Unity'nin ayrı istatistiğini söylüyor; " + onamRapor);
         Foto("01_onam");
         hud.Onam.Ret.onClick.Invoke(); yield return null;
         float t0 = Time.time; while (Time.time - t0 < 3) { Atis(g); yield return null; }
@@ -211,6 +217,9 @@ public sealed class Bolum7Dogrulama : MonoBehaviour
         dur.Esc(); yield return null; dur.Esc(); yield return null;
         Yaz(once != sonra && etiket.Contains(sonra ? "AÇIK" : "KAPALI"), $"Ayarlar'da olay kaydı değiştirilebiliyor: {(once ? "AÇIK" : "KAPALI")} → '{etiket}'");
 
+        yield return KilitliKayit();
+        yield return Sifirlama();
+
         // ---------- 4, 11 · Oyun testi belgeleri ve hata raporu
         var belge = "Assets/Bolum7/Denge";
         var formlar = Directory.Exists(belge + "/OyunTesti") ? Directory.GetFiles(belge + "/OyunTesti", "GozlemFormu_P0*.md") : new string[0];
@@ -219,12 +228,121 @@ public sealed class Bolum7Dogrulama : MonoBehaviour
         Yaz(hr.Contains("Adımlar") && hr.Contains("Beklenen") && hr.Contains("Gerçekleşen") && hr.Contains("Düzeltme"), "hata raporu: adımlar, beklenen, gerçekleşen ve düzeltme yazılı");
 
         Bolum6Ayarlar.Muzik = muzik0; Bolum6Ayarlar.Efekt = efekt0; Bolum6Ayarlar.Sarsinti = sarsinti0;
+        Yaz(GercekKayit() == gercekKayit, "oyuncunun gerçek kayit.json dosyasına test boyunca dokunulmadı");
         Yaz(hata == 0, $"TOPLAM: {hata} hata");
         File.WriteAllText(Klasor + "/done.txt", hata == 0 ? "PASS" : "FAIL " + hata);
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.Exit(hata == 0 ? 0 : 3);
 #endif
     }
+
+    // ---------- 1.0.1 · Kayıt dosyalarını o an başka bir program tutuyorken oyun durmaz
+    static FileStream Kilitle(string yol, FileShare paylasim = FileShare.None)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(yol));
+        return new FileStream(yol, FileMode.OpenOrCreate, FileAccess.ReadWrite, paylasim);
+    }
+
+    // Fırlayan hatayı yakalar ki test yarıda kalmasın; "" = hata yok
+    static string Firlayan(Action a) { try { a(); return ""; } catch (Exception e) { return e.GetType().Name + ": " + e.Message; } }
+
+    IEnumerator KilitliKayit()
+    {
+        var hatalar = new List<string>();
+        Application.LogCallback dinle = (m, iz, tur) => { if (tur == LogType.Exception || tur == LogType.Error || tur == LogType.Assert) hatalar.Add(m.Split('\n')[0]); };
+        Application.logMessageReceived += dinle;
+        void Bas(Action a) { string h = Firlayan(a); if (h != "") hatalar.Add(h); }
+        string Hatalar() => hatalar.Count == 0 ? "fırlayan hata 0" : "FIRLAYAN: " + string.Join(" | ", hatalar.Distinct().Take(3));
+        string yol = Bolum7KayitDosyasi.Yol; bool Diskte(int itibar) => File.ReadAllText(yol).Contains($"\"itibar\": {itibar},");
+
+        // a) kayit.json: kısa süreli kilit, silinmeye izin vermeyen kilit, tam kilit
+        var k = Bolum7KayitDosyasi.Yukle(); k.itibar = 100; Bas(() => Bolum7KayitDosyasi.Kaydet(k));
+        bool kisa = false;
+        for (int i = 0; i < 3 && !kisa; i++)
+        {
+            var kilit = Kilitle(yol); new Thread(() => { Thread.Sleep(35); kilit.Dispose(); }).Start();
+            k.itibar = 110 + i; Bas(() => Bolum7KayitDosyasi.Kaydet(k)); yield return new WaitForSecondsRealtime(.2f); kisa = Diskte(110 + i);
+        }
+        k.itibar = 120; using (Kilitle(yol, FileShare.ReadWrite)) Bas(() => Bolum7KayitDosyasi.Kaydet(k));
+        bool ustune = Diskte(120);
+        k.itibar = 130; using (Kilitle(yol)) Bas(() => Bolum7KayitDosyasi.Kaydet(k));
+        bool bellekte = Bolum7KayitDosyasi.Yukle().itibar == 130 && Diskte(120);
+        Bas(() => Bolum7KayitDosyasi.Kaydet(k)); Bolum7KayitDosyasi.BellegiBosalt(); bool sonra = Bolum7KayitDosyasi.Yukle(true).itibar == 130;
+        Yaz(kisa && ustune && bellekte && sonra && hatalar.Count == 0, $"kayit.json kilitliyken: kısa kilitte yeniden deneyip yazdı ({kisa}), adı değiştirilemeyince üstüne kopyaladı ({ustune}), tam kilitte bellekteki değerle sürdü ({bellekte}), kilit kalkınca yazdı ({sonra}); {Hatalar()}");
+
+        // b) onam anı: iki dosya da kilitliyken "KAYDA İZİN VER"
+        hatalar.Clear();
+        yield return Yukle(Bolum7Menu.ScenePath); var g = G; var hud = FindFirstObjectByType<Bolum5HUD>(); yield return null; var kk = g.GetComponent<Bolum7KaraKutu>();
+        foreach (var u in g.Ucaklar) if (u != null) u.hasar = 0;
+        var duyurular = new List<string>(); g.Bildirim += duyurular.Add;
+        string csv = Path.Combine(Bolum7KaraKutu.Klasor, $"oturum_{kk.OturumKimligi}.csv");
+        var kilitJson = Kilitle(yol); var kilitCsv = Kilitle(csv);
+        Bas(() => hud.Onam.Izin.onClick.Invoke()); yield return null;
+        bool ucus = !hud.Onam.Acik && Time.timeScale == 1 && kk.Kaydediyor && duyurular.Contains("KARA KUTU KAYITTA");
+        Bas(() => g.yuk.Birak(out _)); yield return new WaitForSeconds(1);
+        bool bekliyor = kk.Bekleyen.Contains(";kalkis;") && kk.Bekleyen.Contains(";bomba;");
+        kilitCsv.Dispose(); kilitJson.Dispose();
+        Bas(() => g.yuk.Birak(out _)); yield return null;
+        var satir = File.ReadAllLines(csv); var turler = satir.Where(s => !s.StartsWith("#") && !s.StartsWith("t;")).Select(s => s.Split(';')[1]).ToArray();
+        bool tamam = kk.Bekleyen == "" && satir.Length > 0 && satir[0].StartsWith("# NU.D.36 kara kutu") && satir.Count(s => s == Bolum7KaraKutu.Baslik) == 1 && turler.SequenceEqual(new[] { "kalkis", "bomba", "bomba" });
+        Yaz(ucus && bekliyor && tamam && hatalar.Count == 0, $"onamda kayit.json ve CSV kilitliyken uçuş başladı, kayıt açık ({ucus}); satırlar bellekte bekledi ({bekliyor}), sonraki olayda sırayla yazıldı ({string.Join(", ", turler)}); {Hatalar()}");
+
+        // c) görev sonu: iki dosya da kilitliyken sonuç ekranı; bekleyen satır sahne kapanırken yazılır
+        hatalar.Clear(); int once = Bolum7KayitDosyasi.Yukle().itibar;
+        kilitJson = Kilitle(yol); kilitCsv = Kilitle(csv);
+        Bas(() => g.Bitir(true, "GÖREV TAMAM — KIYI TUTULDU")); yield return null; yield return null;
+        bool ekran = hud.sonuc.activeInHierarchy && hud.baslik.text == "GÖREV TAMAM" && g.ItibarPuani > 0 && hud.istatistik.text.Contains($"toplam {once + g.ItibarPuani} ");
+        bool sonBekliyor = kk.Bekleyen.Contains(";bolum_sonu;") && Bolum7KayitDosyasi.Yukle().itibar == once + g.ItibarPuani;
+        int beklenen = once + g.ItibarPuani; Foto("08_kilitliyken_gorev_sonu");
+        kilitCsv.Dispose();
+        yield return Yukle(HangarAnaMenu.MenuScene); yield return null;
+        bool sonSatir = (File.ReadAllLines(csv).LastOrDefault() ?? "").Contains(";bolum_sonu;"); kilitJson.Dispose();
+        Bas(() => Bolum7KayitDosyasi.Kaydet(Bolum7KayitDosyasi.Yukle())); bool itibarYazildi = Diskte(beklenen);
+        Yaz(ekran && sonBekliyor && sonSatir && itibarYazildi && hatalar.Count == 0, $"görev sonunda kayit.json ve CSV kilitliyken sonuç ekranı açıldı ({ekran}); bolum_sonu satırı bekledi, sahne kapanırken yazıldı ({sonSatir}); itibar {beklenen} bellekte kaldı, sonraki kayıtta yazıldı ({itibarYazildi}); {Hatalar()}");
+        Application.logMessageReceived -= dinle;
+    }
+
+    // ---------- 1.0.1 · İLERLEMEYİ SIFIRLA Bölüm 7'yi de sıfırlar, olay kaydı tercihi kalır
+    IEnumerator Sifirlama()
+    {
+#if UNITY_EDITOR
+        string onEk = Rota4Career.TestPrefix; Rota4Career.TestPrefix = "BMU1421.Bolum7Test."; // düğme kariyer puanını da siler: oyuncununkine dokunma
+#endif
+        var k = Bolum7KayitDosyasi.Yukle(); k.itibar = 325; k.enIyiItibar = 175; k.oturumSayisi = 3; k.tamamlananBolumler = new List<int> { 7 }; k.olayKaydi = false; Bolum7KayitDosyasi.Kaydet(k);
+        yield return Yukle(HangarAnaMenu.MenuScene); yield return null; yield return null;
+        var menu = FindFirstObjectByType<HangarAnaMenu>();
+        menu.sifirla.onClick.Invoke(); yield return null; Canvas.ForceUpdateCanvases();
+        var uyari = menu.sifirlaOnay.GetComponentsInChildren<Text>().First(t => t.name == "Warning"); bool sigiyor = uyari.preferredHeight <= uyari.rectTransform.rect.height;
+        Foto("09_sifirlama_onayi");
+        menu.iptal.onClick.Invoke(); yield return null; Bolum7KayitDosyasi.BellegiBosalt(); bool vazgecti = Bolum7KayitDosyasi.Yukle(true).itibar == 325;
+        menu.sifirla.onClick.Invoke(); yield return null; menu.onay.onClick.Invoke(); yield return null; yield return null;
+        Bolum7KayitDosyasi.BellegiBosalt(); var s = Bolum7KayitDosyasi.Yukle(true); string satir = menu.ilerleme.text;
+        Yaz(vazgecti && s.itibar == 0 && s.enIyiItibar == 0 && s.oturumSayisi == 0 && s.tamamlananBolumler.Count == 0 && !s.olayKaydi && s.acilanBolumler.Count == 7 && satir.Contains("İTİBAR: 0 ") && uyari.text.Contains("Bölüm 7") && sigiyor,
+            $"İLERLEMEYİ SIFIRLA: VAZGEÇ hiçbir şeyi değiştirmedi ({vazgecti}); onaylanınca diskte itibar {s.itibar}, en iyi {s.enIyiItibar}, oturum {s.oturumSayisi}, tamamlanan {s.tamamlananBolumler.Count}, olay kaydı tercihi {(s.olayKaydi ? "DEĞİŞTİ" : "kaldı (KAPALI)")}; menü '{satir}'; onay metni sığıyor ({sigiyor})");
+#if UNITY_EDITOR
+        Rota4Career.TestPrefix = onEk;
+#endif
+    }
+
+    // Onam kutusu: her yazı kendi alanına sığar; parçalar kutunun içindedir ve birbirine binmez
+    static bool OnamSigiyor(Bolum7Onam o, out string rapor)
+    {
+        var kutu = (RectTransform)o.transform.Find("Bolum7Onam/Kutu"); var sorun = new List<string>(); var yerler = new List<Rect>(); var ic = new Rect(-kutu.sizeDelta / 2, kutu.sizeDelta);
+        foreach (RectTransform c in kutu)
+        {
+            var r = new Rect(c.anchoredPosition - c.sizeDelta / 2, c.sizeDelta);
+            if (r.xMin < ic.xMin || r.xMax > ic.xMax || r.yMin < ic.yMin || r.yMax > ic.yMax) sorun.Add(c.name + " kutudan taşıyor");
+            if (yerler.Any(r.Overlaps)) sorun.Add(c.name + " başka parçaya biniyor");
+            yerler.Add(r);
+        }
+        float enDolu = 0;
+        foreach (var t in kutu.GetComponentsInChildren<Text>()) { float d = t.preferredHeight / t.rectTransform.rect.height; enDolu = Mathf.Max(enDolu, d); if (d > 1) sorun.Add($"yazı sığmıyor: '{t.text.Substring(0, Mathf.Min(20, t.text.Length))}'"); }
+        rapor = sorun.Count == 0 ? $"{yerler.Count} parça kutunun içinde, en dolu yazı alanı %{enDolu * 100:0}" : string.Join(" | ", sorun);
+        return sorun.Count == 0;
+    }
+
+    // Oyuncunun gerçek kaydı (testin değil): içeriği ve son yazılma zamanı
+    static string GercekKayit() => string.Join("\n", new[] { "kayit.json", "kayit.json.bak" }.Select(a => { var f = new FileInfo(Path.Combine(Application.persistentDataPath, "NUD36", a)); return f.Exists ? $"{a} {f.LastWriteTimeUtc.Ticks} {File.ReadAllText(f.FullName)}" : a + " yok"; }));
 
     static string UnityEditorYolu(UnityEngine.Object o)
     {

@@ -12,6 +12,9 @@
 - Bölüm 5–7: düşman avcının ateş aralığı 0,3 sn'den 0,45 sn'ye, saçılması 1,4°'den 1,8°'ye çıktı; daha seyrek ve daha dağınık ateş ediyor.
 - Bölüm 6–7: DALIŞ / AGL / BOMBA kâğıdı ekranın sol ortasından sol kenara, görev kâğıdının altına alındı. Ekran dışındaki gemiyi gösteren ok ve hedef işareti kâğıdın üstüne binmiyor. Bölüm 1–5'te kâğıdın yeri aynı.
 - Künye: Nu.D.36 uçak modeli (Bölüm 1) · bu projede Blender betiğiyle üretildi (blender/create_nu_d36.py) · kendi çalışmamız.
+- Bölüm 7, kayıt hatası düzeltildi: `kayit.json` ya da kara kutu dosyası o an başka bir programın elindeyse (ör. virüs taraması) görev sonunda sonuç ekranı açılmayabiliyor, izin verilen uçuş hiç kaydedilmeyebiliyordu. Artık yazma birkaç kez yeniden deneniyor; yine olmazsa oyun bellekteki değerle sürüyor. Kara kutunun yazılamayan satırları sonraki olayda ya da bölüm kapanırken yazılıyor.
+- Bölüm 7, onam: ekran ve `OyunTesti/ONAM.md` yalnız kara kutu dosyası için söz veriyor; Unity motorunun kendi teknik istatistiğini ayrıca topladığını ve onda bilgisayar adı geçebileceğini söylüyor. Projede Unity'nin Engine Diagnostics ayarı kapatıldı.
+- İLERLEMEYİ SIFIRLA artık Bölüm 7 itibarını, tamamlanan bölümleri ve oturum sayısını da sıfırlıyor. Olay kaydı tercihi kalıyor.
 
 ### Bilinen hatalar ve eksikler
 

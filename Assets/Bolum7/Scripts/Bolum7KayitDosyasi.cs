@@ -1,12 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Threading;
 using UnityEngine;
 
 // Bölüm 7 · ilerleme kaydı: sürüm numaralı JSON dosyası (kayit.json).
 // Kaydedilen: oyuncunun emeği (itibar, açılan ve tamamlanan bölümler, oturum sayısı, olay kaydı tercihi).
 // Kaydedilmeyen: yeniden hesaplanabilen şeyler (mermiler, parçacıklar, sarsıntı).
 // Güvenli yazma: önce .tmp'ye yaz, okuyup denetle, eski dosyayı .bak olarak tut, sonra adını değiştir.
+// Dosya o an yazılamıyorsa (virüs taraması, yedekleme) birkaç kez dener; yine olmazsa oyun bellekteki değerle sürer, hata oyuna fırlamaz.
 // Eski sürüm dosyası açılır: eksik alan varsayılan değerle dolar. Dosya yoksa ya da bozuksa oyun baştan (bölüm 1 açık) başlar.
 [Serializable]
 public sealed class Bolum7KayitVerisi
@@ -58,17 +60,45 @@ public static class Bolum7KayitDosyasi
         catch (Exception) { return false; }
     }
 
-    public static void Kaydet(Bolum7KayitVerisi v)
+    const int Deneme = 5, AraMs = 25; // en çok yaklaşık 0,1 sn bekler
+
+    /// <summary>Kaydeder; hiçbir durumda oyuna hata fırlatmaz. Diske yazılamazsa false döner, değer bellekte kalır ve sonraki kayıtla yazılır.</summary>
+    public static bool Kaydet(Bolum7KayitVerisi v)
+    {
+        v.surum = Surum; onbellek = v;
+        string tmp = Yol + ".tmp"; Exception hata = null;
+        if (Dene(() => TmpYaz(tmp, v), Deneme, ref hata))
+        {
+            if (Dene(() => { if (File.Exists(Yol)) File.Replace(tmp, Yol, Yol + ".bak"); else File.Move(tmp, Yol); }, Deneme, ref hata)) return true; // 3-4 · yedekle, adını değiştir
+            if (Dene(() => File.Copy(tmp, Yol, true), 1, ref hata)) return true; // ad değiştirilemiyor ama içine yazılabiliyor
+        }
+        Debug.LogWarning("[Kayıt] kayit.json yazılamadı, oyun bellekteki değerle sürüyor: " + hata?.Message);
+        return false;
+    }
+
+    static void TmpYaz(string tmp, Bolum7KayitVerisi v)
     {
         Directory.CreateDirectory(Klasor);
-        v.surum = Surum;
-        string json = JsonUtility.ToJson(v, true), tmp = Yol + ".tmp";
-        File.WriteAllText(tmp, json);                                        // 1 · yaz
+        File.WriteAllText(tmp, JsonUtility.ToJson(v, true));                 // 1 · yaz
         var kontrol = new Bolum7KayitVerisi(); JsonUtility.FromJsonOverwrite(File.ReadAllText(tmp), kontrol);
         if (kontrol.itibar != v.itibar || kontrol.surum != Surum) throw new IOException("Kayıt denetlenemedi: " + tmp); // 2 · denetle
-        if (File.Exists(Yol)) File.Replace(tmp, Yol, Yol + ".bak");          // 3-4 · yedekle, adını değiştir
-        else File.Move(tmp, Yol);
-        onbellek = v;
+    }
+
+    static bool Dene(Action adim, int kez, ref Exception hata)
+    {
+        for (int i = 0; i < kez; i++)
+        {
+            if (i > 0) Thread.Sleep(AraMs);
+            try { adim(); return true; } catch (Exception e) { hata = e; }
+        }
+        return false;
+    }
+
+    /// <summary>"İLERLEMEYİ SIFIRLA": itibar, tamamlanan bölümler ve oturum sayısı sıfırlanır; olay kaydı tercihi kalır.</summary>
+    public static bool IlerlemeyiSifirla()
+    {
+        var k = Yukle(); k.itibar = k.enIyiItibar = k.oturumSayisi = 0; k.tamamlananBolumler.Clear();
+        return Kaydet(k);
     }
 
     /// <summary>"Oyun kapatılıp açıldı": bellekteki kopyayı unut, sonraki yükleme diskten okur.</summary>

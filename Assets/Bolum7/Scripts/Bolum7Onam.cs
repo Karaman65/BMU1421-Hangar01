@@ -10,6 +10,9 @@ public sealed class Bolum7Onam : MonoBehaviour
     public Bolum5Gorev gorev;
     public Button Izin, Ret;
     public bool Acik { get; private set; }
+    // Söz yalnız kara kutu dosyası için verilir. Aynı iki cümle OyunTesti/ONAM.md'de de durur.
+    public const string KaraKutuSozu = "Kara kutu dosyasına ad, e-posta ya da cihaz adı yazılmaz; dosya yalnız bu bilgisayarda durur.";
+    public const string UnityNotu = "Unity motoru kendi teknik istatistiğini ayrıca toplar, onda bilgisayar adı geçebilir.";
     GameObject panel; float oncekiOlcek = 1;
 
     void Start()
@@ -38,16 +41,16 @@ public sealed class Bolum7Onam : MonoBehaviour
         var r = (RectTransform)panel.transform; r.anchorMin = Vector2.zero; r.anchorMax = Vector2.one; r.sizeDelta = Vector2.zero;
         panel.GetComponent<Image>().color = new Color(0, 0, 0, .6f);
         var kutu = new GameObject("Kutu", typeof(RectTransform), typeof(Image)); kutu.transform.SetParent(panel.transform, false);
-        var kr = (RectTransform)kutu.transform; kr.anchorMin = kr.anchorMax = new Vector2(.5f, .5f); kr.sizeDelta = new Vector2(820, 470);
+        var kr = (RectTransform)kutu.transform; kr.anchorMin = kr.anchorMax = new Vector2(.5f, .5f); kr.sizeDelta = new Vector2(900, 560);
         kutu.GetComponent<Image>().color = new Color(.08f, .07f, .05f, .96f);
-        Yazi(kutu.transform, new Vector2(0, 185), new Vector2(760, 50), 36, "KARA KUTU · OLAY KAYDI", new Color(.95f, .8f, .5f));
-        Yazi(kutu.transform, new Vector2(0, 50), new Vector2(760, 210), 20,
-            "Bu uçuşta oyunu dengelemek için şunlar kaydedilir:\n<b>kalkış, vurulma, bomba, durdurulan hedef, karaya çıkan tank, bölüm sonu</b>\n— her biri zaman ve harita konumuyla.\n\n<b>Ad, e-posta ya da cihaz adı kaydedilmez.</b> Her uçuş rastgele bir oturum koduyla yazılır.\nKayıt yalnız bu bilgisayarda durur. İstersen kaydı kapatabilirsin; oyun aynı çalışır.\nKararını Esc → Ayarlar'dan değiştirebilirsin.",
+        Yazi(kutu.transform, new Vector2(0, 232), new Vector2(840, 50), 36, "KARA KUTU · OLAY KAYDI", new Color(.95f, .8f, .5f));
+        Yazi(kutu.transform, new Vector2(0, 50), new Vector2(840, 290), 20,
+            "Bu uçuşta oyunu dengelemek için şunlar kaydedilir:\n<b>kalkış, vurulma, bomba, durdurulan hedef, karaya çıkan tank, bölüm sonu</b>\n— her biri zaman ve harita konumuyla. Her uçuş rastgele bir oturum koduyla yazılır.\n\n<b>" + KaraKutuSozu + "</b>\n" + UnityNotu + "\n\nİstersen kaydı kapatabilirsin; oyun aynı çalışır.\nKararını Esc → Ayarlar'dan değiştirebilirsin.",
             Color.white);
-        var yol = Yazi(kutu.transform, new Vector2(0, -88), new Vector2(760, 26), 14, "Kayıt yeri: " + Bolum7KaraKutu.Klasor.Replace('\\', '/'), new Color(.7f, .7f, .66f));
+        var yol = Yazi(kutu.transform, new Vector2(0, -124), new Vector2(840, 26), 14, "Kayıt yeri: " + Bolum7KaraKutu.Klasor.Replace('\\', '/'), new Color(.7f, .7f, .66f));
         yol.horizontalOverflow = HorizontalWrapMode.Wrap;
-        Izin = Dugme(kutu.transform, new Vector2(-190, -170), "KAYDA İZİN VER", () => Sec(true));
-        Ret = Dugme(kutu.transform, new Vector2(190, -170), "KAYDETME", () => Sec(false));
+        Izin = Dugme(kutu.transform, new Vector2(-190, -208), "KAYDA İZİN VER", () => Sec(true));
+        Ret = Dugme(kutu.transform, new Vector2(190, -208), "KAYDETME", () => Sec(false));
         panel.SetActive(false);
     }
 

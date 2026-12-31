@@ -40,9 +40,14 @@ public sealed class Bolum7IsiHaritasi : MonoBehaviour
     public string PngKaydet()
     {
         if (SonHarita == null) return "";
-        Directory.CreateDirectory(Bolum7KaraKutu.Klasor);
         string yol = Path.Combine(Bolum7KaraKutu.Klasor, Isi ? "isi_haritasi.png" : "vurulma_noktalari.png");
-        File.WriteAllBytes(yol, SonHarita.EncodeToPNG());
+        try { Directory.CreateDirectory(Bolum7KaraKutu.Klasor); File.WriteAllBytes(yol, SonHarita.EncodeToPNG()); }
+        catch (System.Exception e)
+        {
+            Debug.LogWarning("[Kara kutu] Harita kaydedilemedi: " + e.Message);
+            if (gorev != null) gorev.Duyur("HARİTA KAYDEDİLEMEDİ");
+            return "";
+        }
         if (gorev != null) gorev.Duyur("HARİTA KAYDEDİLDİ");
         return yol;
     }

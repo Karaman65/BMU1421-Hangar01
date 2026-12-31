@@ -19,9 +19,10 @@ public sealed class HangarMenuKontrolu:MonoBehaviour
     {
         DontDestroyOnLoad(gameObject);Directory.CreateDirectory(Dir);File.WriteAllText(Dir+"play.txt","Actual Unity Play Mode: EventSystem button clicks, scenes, isolated PlayerPrefs and controlled mission-result fixtures. Not manual flights or built-executable quit testing.\n");
         var saved=new[]{Rota4Career.PointsKey,Rota4Career.UnlockKey,Rota4Career.RewardKey}.ToDictionary(k=>k,k=>(PlayerPrefs.HasKey(k),PlayerPrefs.GetInt(k,-1),PlayerPrefs.GetString(k,"")));
+        Bolum7KayitDosyasi.Klasor=Path.GetFullPath(Dir+"Kayit"); // İLERLEMEYİ SIFIRLA kayit.json'ı da sıfırlar: gerçek kayda dokunma
         Rota4Career.TestPrefix="BMU1421.MenuTest.";Rota4Career.ResetSavedProgress();
         var run=Run();while(true){bool next;object value=null;try{next=run.MoveNext();if(next)value=run.Current;}catch(Exception e){Check(false,e.ToString());break;}if(!next)break;yield return value;}
-        Rota4Career.TestPrefix="";
+        Rota4Career.TestPrefix="";Bolum7KayitDosyasi.Klasor=null;
         Check(saved.All(pair=>PlayerPrefs.HasKey(pair.Key)==pair.Value.Item1&&PlayerPrefs.GetInt(pair.Key,-1)==pair.Value.Item2&&PlayerPrefs.GetString(pair.Key,"")==pair.Value.Item3),"Actual student career keys untouched by isolated tests");
         File.WriteAllText(Dir+"done.txt","failures="+failures);
     }

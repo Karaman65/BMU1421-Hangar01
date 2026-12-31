@@ -41,7 +41,7 @@ public sealed class HangarAnaMenu:MonoBehaviour
     void IkinciBolum()=>Yukle(Level2);
     void OnayIste(){sifirlaOnay.SetActive(true);sifirlaOnay.transform.SetAsLastSibling();iptal.Select();}
     void Vazgec(){sifirlaOnay.SetActive(false);sifirla.Select();}
-    void Sifirla(){if(!sifirlaOnay.activeSelf)return;Rota4Career.ResetSavedProgress();Vazgec();Yenile();}
+    void Sifirla(){if(!sifirlaOnay.activeSelf)return;Rota4Career.ResetSavedProgress();Bolum7KayitDosyasi.IlerlemeyiSifirla();Vazgec();Yenile();}
     void Cikis(){QuitRequested=true;Application.Quit();}
     public static bool Yukle(string path)
     {
