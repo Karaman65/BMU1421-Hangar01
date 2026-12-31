@@ -57,11 +57,12 @@ Bir mermi 2 saniye yaşıyor ve oyuncu saniyede 16 mermi atıyor. Aynı anda en 
 
 | | |
 |---|---|
-| Test tarihi | |
-| Oyuncu sayısı | (en az 3) |
-| Toplam oturum (Kara Kutu Raporu) | |
+| Test tarihi | 31 Aralık 2026 |
+| Oyuncu sayısı | 3 (P-01 Bölüm 4, P-02 Bölüm 5, P-03 Bölüm 3) |
+| Toplam oturum (Kara Kutu Raporu) | Yok: üçü de Bölüm 7 dışında oynadı, kara kutu kaydı oluşmadı |
 | Bitirme oranı | |
-| Kazanma oranı | |
+| Kazanma oranı | 3 oyuncudan 2’si kazandı |
+| Zorluk (1–5) | 3 · 3 · 5 |
 
 ### 2.1 · Kartal Nişanı itibar eşiği (madde 6)
 
