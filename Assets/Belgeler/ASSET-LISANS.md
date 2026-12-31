@@ -31,7 +31,7 @@ Paths below are relative to `Assets/Generated/Rota4/Experience/`. Original PNG c
 - Original frame resolution is only 380x213. Full-HD softness cannot be recovered from missing source detail. The coastal menu image is displayed at native size, not enlarged into a full-screen blur.
 - Cockpit sprites use uncompressed bilinear filtering without mipmaps; moving needles and throttle remain separate. World texture filtering is trilinear with anisotropy.
 - Terrain, runway, scenery and colored materials come from existing procedural project Editor scripts, including Rota4ExperienceBuilder. No stock assets were downloaded for this task. No separate open-source license for these project-generated assets was found.
-- Nu_D36 is the existing project model. Its earlier Blender generation was not repeated. No independent model license document was found.
+- Nu.D.36 uçak modeli (Bölüm 1) · bu projede Blender betiğiyle üretildi (blender/create_nu_d36.py) · kendi çalışmamız. (Nu_D36.fbx was made in this project with that Blender script and is our own work; the script is in the `blender` folder next to `Week04References`.)
 - LegacyRuntime.ttf is a Unity built-in font resource. Unity/package assets remain subject to their own package licenses; this document does not relicense them.
 
 Student follow-up: supply original generator/model, original dates/prompts, and license/rights evidence. Missing history is not marked PASS.

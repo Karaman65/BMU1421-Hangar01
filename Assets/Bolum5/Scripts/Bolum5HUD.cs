@@ -128,6 +128,8 @@ public sealed class Bolum5HUD : MonoBehaviour
         Tasi(gemiYazi, new Vector2(12, -34), new Vector2(340, 26));
         Tasi(tohumYazi, new Vector2(330, -34), new Vector2(140, 26)); tohumYazi.alignment = TextAnchor.MiddleRight; tohumYazi.fontSize = 16;
         gorevYazi.gameObject.SetActive(false); // görev metni altta, kokpitin istem satırında
+        // Dalış kâğıdı (DALIŞ / AGL / BOMBA): sol kenarda, görev kâğıdının hemen altında. Bölüm 1-5'te sahnedeki yerinde kalır.
+        if (KagitSolda) dalis.panel.rectTransform.anchoredPosition = new Vector2(176, 22);
         // Köşe bloklarının altında, ekranın ortasından uzakta: bildirim ve "arkanda avcı" uyarısı
         bildirim.rectTransform.anchoredPosition = new Vector2(0, 294); bildirim.rectTransform.sizeDelta = new Vector2(1000, 56); bildirim.fontSize = 30;
         if (kokpit != null && kokpit.warning != null) { var w = kokpit.warning.rectTransform; w.anchorMin = w.anchorMax = new Vector2(.5f, .5f); w.pivot = new Vector2(.5f, .5f); w.anchoredPosition = new Vector2(0, 240); w.sizeDelta = new Vector2(900, 40); }
@@ -364,7 +366,14 @@ public sealed class Bolum5HUD : MonoBehaviour
         Vector2 kenar = yon * (.42f / Mathf.Max(Mathf.Abs(yon.x), Mathf.Abs(yon.y)));
         var size = ((RectTransform)transform).rect.size;
         kilitKok.gameObject.SetActive(true);
-        kilitKok.anchoredPosition = new Vector2(kenar.x * size.x, kenar.y * size.y);
+        Vector2 yer = new Vector2(kenar.x * size.x, kenar.y * size.y);
+        if (KagitSolda)
+        {
+            // Çerçeve ve altındaki yazı (300×86) dalış kâğıdına denk gelirse kâğıtla hız göstergesinin arasına iner.
+            var kagit = DalisKagidi(size);
+            if (kagit.Overlaps(new Rect(yer.x - 150, yer.y - 59, 300, 86))) yer.y = kagit.yMin - 42;
+        }
+        kilitKok.anchoredPosition = yer;
         kilitKok.sizeDelta = new Vector2(54, 54);
         var renk = new Color(1f, .6f, .2f, .65f + .35f * Mathf.Sin(Time.unscaledTime * 6));
         foreach (var img in kilitKoseler) img.color = renk;
@@ -405,6 +414,12 @@ public sealed class Bolum5HUD : MonoBehaviour
         if (kamera == null) return;
         var v = kamera.WorldToViewportPoint(p); if (v.z < 0) { v.x = 1 - v.x; v.y = .5f; }
         var size = ((RectTransform)transform).rect.size;
-        r.anchoredPosition = new Vector2((Mathf.Clamp(v.x, .2f, .8f) - .5f) * size.x, (Mathf.Clamp(v.y, .25f, .78f) - .5f) * size.y);
+        float x = (Mathf.Clamp(v.x, .2f, .8f) - .5f) * size.x;
+        if (KagitSolda) x = Mathf.Max(x, DalisKagidi(size).xMax + 78); // sola dayanan işaret, altındaki adıyla birlikte kâğıdın sağında kalır
+        r.anchoredPosition = new Vector2(x, (Mathf.Clamp(v.y, .25f, .78f) - .5f) * size.y);
     }
+
+    // Bölüm 6-7: dalış kâğıdı sol kenarda durur; yeri ekranın ortasına göre.
+    bool KagitSolda => Kokpit && dalis != null && dalis.panel != null;
+    Rect DalisKagidi(Vector2 size) { var k = dalis.panel.rectTransform; return new Rect(k.anchoredPosition - k.sizeDelta / 2 - new Vector2(size.x / 2, 0), k.sizeDelta); }
 }

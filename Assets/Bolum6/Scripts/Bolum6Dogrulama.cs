@@ -60,6 +60,47 @@ public sealed class Bolum6Dogrulama : MonoBehaviour
         return Rect.MinMaxRect(x0, y0, x1, y1);
     }
 
+    // Tuval birimiyle dikdörtgen (yükseklik 1080, başlangıç sol alt köşe): ekranın en-boy oranından etkilenmez.
+    static Rect TuvalAlani(RectTransform r)
+    {
+        var kok = (RectTransform)r.GetComponentInParent<Canvas>().rootCanvas.transform; var k = new Vector3[4]; r.GetWorldCorners(k);
+        for (int i = 0; i < 4; i++) k[i] = kok.InverseTransformPoint(k[i]) - (Vector3)kok.rect.min;
+        return Rect.MinMaxRect(k.Min(v => v.x), k.Min(v => v.y), k.Max(v => v.x), k.Max(v => v.y));
+    }
+    // Ortalanmış yazının kendisinin kapladığı yer (kutusunun boş kenarları sayılmaz).
+    static Rect YaziAlani(Text t) { var a = TuvalAlani(t.rectTransform); float en = Mathf.Min(a.width, t.preferredWidth); return new Rect(a.center.x - en / 2, a.yMin, en, a.height); }
+
+    // Ekranda sabit duran göstergeler: dünyaya bağlı işaretler (nişangâh, durum yazısı, kilit, hedef, bombanın düşeceği yer) ve tam ekran kokpit çerçevesi dışında görünen her şey.
+    static System.Collections.Generic.List<Graphic> SabitGostergeler(Bolum5HUD hud, Camera cam)
+    {
+        var liste = new System.Collections.Generic.List<Graphic>();
+        var hedefKok = hud.hedef != null ? hud.hedef.transform : null;
+        var dususKok = hud.dalis != null && hud.dalis.impact != null ? hud.dalis.impact.transform : null; // bombanın düşeceği yer: dünyaya bağlı işaret
+        foreach (var gr in hud.transform.root.GetComponentsInChildren<Graphic>(false))
+        {
+            if (!gr.isActiveAndEnabled || gr.color.a < .05f) continue;
+            if (gr is Text tx && string.IsNullOrWhiteSpace(tx.text)) continue;
+            var yol = gr.transform; bool muaf = false;
+            for (var t = yol; t != null; t = t.parent) if (t.name.Contains("GunReticle") || t.name == "DurumEtiketi" || t.name.Contains("KilitCercevesi") || (hedefKok != null && t == hedefKok) || (dususKok != null && t == dususKok) || (hud.dalis != null && hud.dalis.impactText != null && t == hud.dalis.impactText.transform)) { muaf = true; break; }
+            if (muaf) continue;
+            var a = EkranAlani(gr.rectTransform, cam);
+            if (a.width > .85f && a.height > .85f) continue; // tam ekran kokpit çerçevesi (ortası boş)
+            liste.Add(gr);
+        }
+        return liste;
+    }
+
+    /// <summary>Bölüm 6-7: dalış kâğıdı (DALIŞ / AGL / BOMBA) görev kâğıdının hemen altında, sol kenarda ve hiçbir sabit göstergeye değmiyor mu?</summary>
+    public static bool DalisKagidiYerinde(Bolum5HUD hud, Camera cam, out string rapor)
+    {
+        var kok = hud.dalis.panel.rectTransform; var kagit = TuvalAlani(kok); var gorevKagidi = TuvalAlani((RectTransform)GameObject.Find("MissionClipboard").transform);
+        var digerleri = SabitGostergeler(hud, cam).Where(x => !x.transform.IsChildOf(kok)).ToList();
+        var degen = digerleri.Where(x => TuvalAlani(x.rectTransform).Overlaps(kagit)).Select(x => x.name).Distinct().ToList();
+        float ara = gorevKagidi.yMin - kagit.yMax;
+        rapor = $"dalış kâğıdı sol kenarda (kenardan {kagit.xMin:0} birim), görev kâğıdının {ara:0} birim altında; {digerleri.Count} göstergeden {(degen.Count == 0 ? "hiçbirine değmiyor" : "şunlara değiyor: " + string.Join(", ", degen))}";
+        return kok.gameObject.activeInHierarchy && digerleri.Count > 10 && degen.Count == 0 && ara >= 0 && ara < 40 && kagit.xMin >= 0 && kagit.xMin < 40;
+    }
+
     IEnumerator Calistir()
     {
         Time.timeScale = 1;
@@ -82,24 +123,18 @@ public sealed class Bolum6Dogrulama : MonoBehaviour
 
         // 2 · Göstergeler köşelerde, ortada yalnız nişangâh
         var merkez = Rect.MinMaxRect(.36f, .3f, .64f, .7f);
-        var hedefKok = hud.hedef != null ? hud.hedef.transform : null;
-        var dususKok = hud.dalis != null && hud.dalis.impact != null ? hud.dalis.impact.transform : null; // bombanın düşeceği yer: dünyaya bağlı işaret
         var ihlal = new System.Collections.Generic.List<string>(); int sayilan = 0;
-        foreach (var gr in hud.transform.root.GetComponentsInChildren<Graphic>(false))
+        foreach (var gr in SabitGostergeler(hud, cam))
         {
-            if (!gr.isActiveAndEnabled || gr.color.a < .05f) continue;
-            if (gr is Text tx && string.IsNullOrWhiteSpace(tx.text)) continue;
-            var yol = gr.transform; bool muaf = false;
-            for (var t = yol; t != null; t = t.parent) if (t.name.Contains("GunReticle") || t.name == "DurumEtiketi" || t.name.Contains("KilitCercevesi") || (hedefKok != null && t == hedefKok) || (dususKok != null && t == dususKok) || (hud.dalis != null && hud.dalis.impactText != null && t == hud.dalis.impactText.transform)) { muaf = true; break; }
-            if (muaf) continue;
             var a = EkranAlani(gr.rectTransform, cam);
-            if (a.width > .85f && a.height > .85f) continue; // tam ekran kokpit çerçevesi (ortası boş)
             sayilan++;
             if (a.Overlaps(merkez)) ihlal.Add($"{gr.name}({a.xMin:0.00}-{a.xMax:0.00},{a.yMin:0.00}-{a.yMax:0.00})");
         }
         var sol = hud.SolBlok != null ? EkranAlani(hud.SolBlok, cam) : default; var sag = hud.SagBlok != null ? EkranAlani(hud.SagBlok, cam) : default;
         Yaz(ihlal.Count == 0 && sol.xMax < .45f && sol.yMin > .75f && sag.xMin > .55f && sag.yMin > .75f,
             $"göstergeler köşelerde (sol üst {sol.xMin:0.00}-{sol.xMax:0.00}, sağ üst {sag.xMin:0.00}-{sag.xMax:0.00}); ortada yalnız nişangâh ({sayilan} gösterge tarandı{(ihlal.Count > 0 ? "; ortada: " + string.Join(", ", ihlal) : "")})");
+        bool kagitYerinde = DalisKagidiYerinde(hud, cam, out string kagitRapor);
+        Yaz(kagitYerinde, kagitRapor);
 
         // Müzik: geçitte yalnız zemin katmanı
         Yaz(ses.KatmanSesi(0) > 0 && ses.KatmanSesi(1) == 0 && ses.KatmanSesi(3) == 0, $"uyarlanabilir müzik, geçitte yalnız zemin: {string.Join(", ", Enumerable.Range(0, 4).Select(i => $"{ses.KatmanAdlari[i]} {ses.KatmanSesi(i):0.00}"))}");
@@ -210,10 +245,57 @@ public sealed class Bolum6Dogrulama : MonoBehaviour
         var adlar = FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None).Select(x => x.name.ToLowerInvariant()).Where(n => yasak.Take(9).Any(n.Contains)).Distinct().ToArray();
         Yaz(bulunan.Length == 0 && adlar.Length == 0, $"HUD'da ve menülerde insan yüzü/çizimi yok ({resimler.Length} görsel, {hamlar.Length} ham doku tarandı{(bulunan.Length + adlar.Length > 0 ? ": " + string.Join(",", bulunan.Concat(adlar)) : "")})");
 
+        // 2 (devam) · Gemiler solda, ekranın dışındayken yön oku ve hedef işareti sol kenara dayanır: dalış kâğıdını ve birbirini örtmemeli.
+        // Ok kâğıda denk gelince kâğıtla hız göstergesinin arasına iner; orada da hiçbir göstergeye değmemeli.
+        // Kamera elle, takip kamerasının bakışıyla (yalnız sapma, 12° aşağı) denizin üstünde gezdirilir; iki en-boy oranı denenir: test penceresininki ve 16:9.
+        var takip = cam.GetComponent<UcakTakipKamerasi>(); if (takip != null) takip.enabled = false;
+        var kagitAlani = TuvalAlani(hud.dalis.panel.rectTransform); var enler = new System.Collections.Generic.SortedSet<int>();
+        var okKok = (RectTransform)hud.transform.Find("Bolum5KilitCercevesi"); var okYazi = okKok.Find("KilitYazi").GetComponent<Text>();
+        var gorevKagidi = TuvalAlani((RectTransform)hud.transform.Find("MissionClipboard")); var hizGostergesi = TuvalAlani((RectTransform)hud.transform.Find("Speed"));
+        int okSolda = 0, okIndi = 0, hedefHizada = 0; bool cekildi = false; var orten = new System.Collections.Generic.List<string>(); var genis = new RenderTexture(1600, 900, 24);
+        foreach (var dokuya in new[] { null, genis })
+        {
+            cam.targetTexture = dokuya;
+            for (int yer = 0; yer < 8; yer++)
+                foreach (float yukseklik in new[] { 40f, 120f, 220f })
+                    for (float aci = 50; aci <= 130; aci += 10)
+                    {
+                        var canli = g.Gemiler.Where(x => x != null && x.Canli).Select(x => x.transform.position).ToArray(); if (canli.Length == 0) continue;
+                        var orta = canli.Aggregate(Vector3.zero, (a, b) => a + b) / canli.Length; var p = orta + Quaternion.Euler(0, yer * 45, 0) * Vector3.forward * 800;
+                        if (Zemin(p.x, p.z) > -1) break; // karanın üstü: bu yerden örnek alma
+                        p.y = yukseklik; var bakis = Quaternion.Euler(0, aci, 0) * Vector3.ProjectOnPlane(orta - p, Vector3.up).normalized; // filo "aci" kadar solda kalır
+                        for (int i = 0; i < 2; i++) { Sustur(g); Yerles(g, p, bakis); cam.transform.SetPositionAndRotation(p - bakis * 13 + Vector3.up * 4.5f, Quaternion.LookRotation(bakis) * Quaternion.Euler(12, 0, 0)); yield return null; }
+                        enler.Add(Mathf.RoundToInt(((RectTransform)hud.transform).rect.width));
+                        bool isaretVar = hud.hedef.gameObject.activeInHierarchy; var isaret = TuvalAlani(hud.hedef); var ad = YaziAlani(hud.hedefYazi);
+                        if (isaretVar)
+                        {
+                            // kâğıdın hemen sağında ve düşeyde onunla aynı hizada
+                            if (ad.xMin < kagitAlani.xMax + 60 && isaret.yMax > kagitAlani.yMin && ad.yMin < kagitAlani.yMax) hedefHizada++;
+                            if (isaret.Overlaps(kagitAlani) || ad.Overlaps(kagitAlani)) orten.Add($"hedef kâğıtta ({isaret.center.x:0},{isaret.center.y:0})");
+                        }
+                        if (okKok.gameObject.activeInHierarchy && okYazi.text.Contains("←"))
+                        {
+                            var ok = TuvalAlani(okKok); var yazi = YaziAlani(okYazi); okSolda++;
+                            if (ok.Overlaps(kagitAlani) || yazi.Overlaps(kagitAlani)) orten.Add($"ok kâğıtta ({ok.center.x:0},{ok.center.y:0})");
+                            if (isaretVar && (ok.Overlaps(isaret) || ok.Overlaps(ad) || yazi.Overlaps(isaret) || yazi.Overlaps(ad))) orten.Add($"ok hedefte ({ok.center.x:0},{ok.center.y:0})");
+                            if (Mathf.Abs(ok.center.y - (kagitAlani.yMin - 42)) < .5f)
+                            {
+                                okIndi++; if (ok.Overlaps(hizGostergesi) || yazi.Overlaps(hizGostergesi) || ok.Overlaps(gorevKagidi)) orten.Add($"inen ok göstergede ({ok.center.x:0},{ok.center.y:0})");
+                                if (dokuya != null && !cekildi) { cekildi = true; Foto("06_gemi_solda"); }
+                            }
+                        }
+                    }
+        }
+        cam.targetTexture = null; genis.Release(); Destroy(genis);
+        Yaz(okIndi >= 10 && hedefHizada >= 10 && enler.Count == 2 && orten.Count == 0, $"gemiler solda, ekran dışındayken yön oku ve hedef işareti dalış kâğıdını ve birbirini örtmüyor: ok {okSolda} kez solda, {okIndi} kez kâğıdın altındaki boşluğa indi; hedef işareti {hedefHizada} kez kâğıdın yanında; tuval eni {string.Join(" ve ", enler)}" + (orten.Count > 0 ? $"; ÖRTEN {orten.Count}: " + string.Join(", ", orten.Take(6)) : ""));
+
         // Bölüm 5 değişmedi: kokpit katmanı yalnız Bölüm 6'da
         yield return Yukle(Bolum5Menu.ScenePath);
         var g5 = G;
         Yaz(g5 != null && !g5.kokpit && FindFirstObjectByType<Bolum6Ses>() == null && FindFirstObjectByType<Bolum6Duraklat>() == null && GameObject.Find("Bolum5Panel") != null, "Bölüm 5 olduğu gibi: kokpit katmanı yok, eski panel yerinde");
+        var kagit5 = FindFirstObjectByType<Bolum5HUD>().dalis.panel.rectTransform;
+        Yaz(kagit5.anchorMin == new Vector2(0, .5f) && kagit5.anchorMax == new Vector2(0, .5f) && kagit5.pivot == new Vector2(.5f, .5f) && kagit5.anchoredPosition == new Vector2(480, 10) && kagit5.sizeDelta == new Vector2(320, 130),
+            $"Bölüm 5'te dalış kâğıdı eski yerinde: sol ortada ({kagit5.anchoredPosition.x:0}, {kagit5.anchoredPosition.y:0})");
 
         Yaz(hata == 0, $"TOPLAM: {hata} hata");
         File.WriteAllText(Klasor + "/done.txt", hata == 0 ? "PASS" : "FAIL " + hata);

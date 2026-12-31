@@ -12,7 +12,7 @@ using UnityEngine.UI;
 public sealed class YayinKatmani : MonoBehaviour
 {
     /// <summary>Yayın sürümü. Derleme betiği PlayerSettings.bundleVersion'ı buna eşitler; kapak Application.version'ı gösterir.</summary>
-    public const string Surum = "1.0.0";
+    public const string Surum = "1.0.1";
     public const string KunyeKaynagi = "Yayin/Kunye";
 
     public static YayinKatmani Ornek { get; private set; }

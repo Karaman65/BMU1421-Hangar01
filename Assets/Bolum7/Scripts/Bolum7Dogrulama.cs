@@ -138,6 +138,8 @@ public sealed class Bolum7Dogrulama : MonoBehaviour
         int sahnedeMermi = FindObjectsByType<Rota5OyuncuMermisi>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
         Yaz(oKul >= 60 && oYeni <= 5 && sahnedeMermi <= hv.OyuncuYaratilan && hv.PatlamaAlinan >= 1 && hv.PatlamaYaratilan <= hv.patlamaOnden + 2,
             $"mermiler havuzdan: oyuncu {oKul} atış, yeni yaratılan {oYeni} (havuzda toplam {hv.OyuncuYaratilan}, sahnedeki mermi nesnesi {sahnedeMermi}); düşman {dKul} atış, yeni {dYeni}; patlama {hv.PatlamaAlinan} kez alındı, {hv.PatlamaYaratilan} nesne");
+        bool kagitYerinde = Bolum6Dogrulama.DalisKagidiYerinde(hud, Camera.main, out string kagitRapor);
+        Yaz(kagitYerinde && GameObject.Find("Bolum7Performans") != null, "F3 grafiği açıkken " + kagitRapor);
         perf.Gorunur = false;
 
         // ---------- Bölüm sonu: kalan gemileri durdur, kazan

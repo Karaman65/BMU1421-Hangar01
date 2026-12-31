@@ -1,4 +1,4 @@
-<b>NU.D.36 · HANGAR 01</b>   sürüm 1.0.0 · Windows · klavye ve fare
+<b>NU.D.36 · HANGAR 01</b>   sürüm 1.0.1 · Windows · klavye ve fare
 Yapım: BMU1421 Oyun Tasarımı dersi öğrenci projesi, 2026
 
 <b><color=#F2CC80>HAZIR VARLIKLAR</color></b>  (bu projenin dışında yapılmış olanlar)
@@ -22,11 +22,9 @@ Yapım: BMU1421 Oyun Tasarımı dersi öğrenci projesi, 2026
    Kaynak: proje sahibinin sağladığı referans görseller · Yapımcı: BİLİNMİYOR · Lisans: BİLİNMİYOR
    Kayıt: Assets/Belgeler/ASSET-LISANS.md. Yapımcı ve lisans bilgisi bulunana kadar bu görseller dağıtım için onaylı değildir.
 
-<b>Nu.D.36 uçak modeli</b> (Bölüm 1)
-   Kaynak: projenin önceki bir aşamasında Blender ile üretildi · Yapımcı ve lisans kaydı: EKSİK
-
 <b><color=#F2CC80>BU PROJEDE ÜRETİLENLER</color></b>  (lisans: kendi çalışmamız)
 
+Nu.D.36 uçak modeli (Bölüm 1) · bu projede Blender betiğiyle üretildi (blender/create_nu_d36.py) · kendi çalışmamız
 Hurricane Mk IIB esinli uçak modeli ve kamuflaj dokusu · Blender betiğiyle üretildi (Belgeler/HURRICANE_OZGUN_MODEL.md)
 Araziler (Kurşun Dağları, Kartal Geçidi) ve dokuları · Perlin gürültüsüyle kodla üretildi
 Tren, ray hattı, viyadük, tank, uçaksavar, düşman uçağı, çıkarma gemisi, kara tankı · Unity temel şekilleriyle kodla kuruldu

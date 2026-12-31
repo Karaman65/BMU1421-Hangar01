@@ -1,5 +1,24 @@
 # NU.D.36 · Hangar 01 — Sürüm Notu
 
+## 1.0.1 · 31 Aralık 2026 · oyun testi derlemesi
+
+3 kişilik oyun testi için. Platform: Windows 64 bit · klavye ve fare. Oyunu `NUD36.exe` ile açın; Unity gerekmez.
+
+### Değişenler
+
+- Bölüm 5–7: uçuş geçidin son bölümünde başlıyor; koya yaklaşık 10 saniyede çıkılıyor.
+- Bölüm 5–7: ilk dalgadaki 4 gemi kıyıdan 600 m açıkta başlıyor. Sonraki gemiler eskisi gibi 1100 m açıkta beliriyor.
+- Bölüm 5–7: bomba sayısı 10'dan 16'ya çıktı.
+- Bölüm 5–7: düşman avcının ateş aralığı 0,3 sn'den 0,45 sn'ye, saçılması 1,4°'den 1,8°'ye çıktı; daha seyrek ve daha dağınık ateş ediyor.
+- Bölüm 6–7: DALIŞ / AGL / BOMBA kâğıdı ekranın sol ortasından sol kenara, görev kâğıdının altına alındı. Ekran dışındaki gemiyi gösteren ok ve hedef işareti kâğıdın üstüne binmiyor. Bölüm 1–5'te kâğıdın yeri aynı.
+- Künye: Nu.D.36 uçak modeli (Bölüm 1) · bu projede Blender betiğiyle üretildi (blender/create_nu_d36.py) · kendi çalışmamız.
+
+### Bilinen hatalar ve eksikler
+
+- Denge henüz 3 kişilik testle doğrulanmadı.
+- Kokpit arayüzündeki 10 görselin yapımcısı ve lisansı bilinmiyor (künyede yazılı). Bu bilgiler bulunmadan oyun herkese açık bir mağazada yayımlanmamalı.
+- 1.0.0 bölümünde yazılı öteki maddeler geçerli: Bölüm 1–5'te Esc onay sormadan kapağa döner; Bölüm 4'ün ilk açılışında kısa bir takılma olabiliyor (duman testinde 0,8 sn, ikinci açılışta yok).
+
 ## 1.0.0 · 7 Aralık 2026 · ilk yayın
 
 Platform: Windows 64 bit · klavye ve fare. Oyunu `NUD36.exe` ile açın; Unity gerekmez.
@@ -37,7 +56,7 @@ Hata raporlarının adımları ve doğrulamaları: `Assets/Bolum7/Denge/HATA_RAP
 ### Bilinen hatalar ve eksikler
 
 - Bölüm 1'deki kokpit arayüz görsellerinin yapımcısı ve lisansı bilinmiyor (künyede yazılı). Bu bilgiler bulunmadan oyun herkese açık bir mağazada yayımlanmamalı.
-- Nu.D.36 uçak modelinin (Bölüm 1) yapımcı ve lisans kaydı eksik.
+- Nu.D.36 uçak modelinin (Bölüm 1) yapımcı ve lisans kaydı eksik. (1.0.1'de tamamlandı.)
 - Bölüm 1–5'te Esc onay sormadan kapağa döner; o uçuştaki ilerleme kaydedilmez.
 - Bölüm 7'nin denge değerleri henüz oyun testi verisiyle ayarlanmadı (`Assets/Bolum7/Denge/DENGE_NOTU.md`).
 - Bölüm 4 açılırken bir kez yaklaşık yarım saniyelik takılma görüldü (iki derleme testinden birinde; sonraki açılışlarda yok).
