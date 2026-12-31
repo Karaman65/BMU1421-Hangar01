@@ -98,16 +98,16 @@ public static class Bolum5Kurucu
         gorev.ucus = ucus; gorev.ucak = ucak; gorev.kaza = kaza; gorev.yuk = yuk; gorev.ucakEnCokCan = 100;
         gorev.koyGirisi = koyGirisi; gorev.inisNoktalari = inis; gorev.filoKoku = filo; gorev.karaKoku = kara; gorev.denizSeviyesi = Deniz;
         gorev.gemiPrefab = gemiP; gorev.ucakPrefab = ucakP;
-        gorev.toplamGemi = 12; gorev.kayipSiniri = 12; gorev.yaklasmaMesafesi = 1100; gorev.ilkGemiAraligi = 9; gorev.yenilemeGecikmesi = 5;
+        gorev.toplamGemi = 12; gorev.kayipSiniri = 12; gorev.yaklasmaMesafesi = 1100; gorev.ilkDalgaMesafesi = 600; gorev.ilkGemiAraligi = 9; gorev.yenilemeGecikmesi = 5;
         gorev.toplamUcak = 4; gorev.ayniAndaUcak = 2; gorev.ucakYenilemeGecikmesi = 20;
         gorev.kokpit = kokpit; // Bölüm 6: köşe HUD, ses, müzik, sarsıntı, Esc menüsü, dost/düşman şekilleri
         gorev.denge = denge;   // Bölüm 7: kara kutu, nesne havuzu, kayıt dosyası, profil
         if (denge) gorev.dengeVerisi = DengeVerisi();
         gorev.yol = yol; gorev.tohum = 0; gorev.aciktaBekleme = new Vector2(3, 14); gorev.yanasmaKaymasi = 45;
 
-        // ---- Uçak: Bölüm 3'teki uçak; geçidin önünde, havada başlar
+        // ---- Uçak: Bölüm 3'teki uçak; geçidin son bölümünde, havada başlar, burnu koyun girişine bakar
         Vector3 basla = new Vector3(GecitX(BaslangicZ), 0, BaslangicZ); basla.y = terrain.SampleHeight(basla) + terrain.transform.position.y + 110;
-        Vector3 ileri = (new Vector3(GecitX(GecitAgziZ), basla.y, GecitAgziZ) - basla).normalized;
+        Vector3 ileri = (new Vector3(GecitX(KoyGirisiZ), basla.y, KoyGirisiZ) - basla).normalized;
         plane.SetPositionAndRotation(basla, Quaternion.LookRotation(ileri, Vector3.up));
         SetInt(ucak.saglik, "enCokCan", 100);
         ucak.zeminMaskesi = 1 | (1 << LayerMask.NameToLayer("Arazi"));
@@ -183,7 +183,7 @@ public static class Bolum5Kurucu
         float gm = (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(Bolum5Harita.TabanYariGenislik, Bolum5Harita.DuvarUzakligi, d))) * (z < zs - 120 ? 1 : 0);
         float taban = 24 + Mathf.PerlinNoise(x * .02f, z * .02f) * 2.5f;
         y = Mathf.Lerp(y, taban, gm);
-        // Geçidin güney ağzı: açık ova (başlangıç)
+        // Geçidin güney ağzı: açık ova
         float ova = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(GecitAgziZ + 40, GecitAgziZ - 220, z));
         y = Mathf.Lerp(y, 26 + Mathf.PerlinNoise(x * .006f, z * .006f) * 10, ova);
         // Kumsal: geçidin çıkışından denize inen geniş kıyı
@@ -240,12 +240,14 @@ public static class Bolum5Kurucu
         return terrain;
     }
 
-    // Kartal Kayası: geçidin ağzını uzaktan gösteren işaret noktası (landmark).
+    // Kartal Kayası: geçidin koya açılan ucunu gösteren işaret noktası (landmark). Sağ duvarın dibinde durur;
+    // uçuş çizgisini ve tankların yol ağını (z > 230) kapatmaz.
     static void KartalKayasi(Transform kok)
     {
         var t = new GameObject("KartalKayasi").transform; t.SetParent(kok, false);
-        float z = GecitAgziZ + 30, x = GecitX(z) + 150;
-        t.position = new Vector3(x, Yukseklik(x, z) - 4, z);
+        float z = 180, x = GecitX(z) + 110, zemin = float.MaxValue;
+        for (int a = 0; a < 360; a += 45) zemin = Mathf.Min(zemin, Yukseklik(x + Mathf.Sin(a * Mathf.Deg2Rad) * 17, z + Mathf.Cos(a * Mathf.Deg2Rad) * 17)); // yamaçta tabanı havada kalmasın
+        t.position = new Vector3(x, zemin - 34, z); // yamaca gömülü: tepedeki kartal başlangıçta ekrana sığar
         var tas = Malzeme("KartalTasi", new Color(.42f, .38f, .34f)); var acik = Malzeme("KartalTasiAcik", new Color(.66f, .6f, .52f));
         float y = 0;
         for (int i = 0; i < 6; i++)

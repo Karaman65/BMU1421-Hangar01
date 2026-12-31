@@ -67,12 +67,12 @@ public sealed class Bolum5Dogrulama : MonoBehaviour
         string guid4 = System.Text.RegularExpressions.Regex.Match(File.ReadAllText("Assets/Bolum4/Scripts/Bolum4Menu.cs.meta"), @"guid: (\w+)").Groups[1].Value;
         Yaz(menu.Contains(guid5) && menu.Contains(guid4), "ana menüde Bölüm 4 ve Bölüm 5 girişleri var");
 
-        // Başlangıç: geçidin önünde, havada
-        float z0 = g.ucak.fizikKoku.position.z;
+        // Başlangıç: geçidin son bölümünde, havada, burnu koyun girişine dönük
+        Vector3 b0 = g.ucak.fizikKoku.position; float z0 = b0.z, sapma = Vector3.Angle(Duz(g.ucak.fizikKoku.forward), Duz(g.koyGirisi.position - b0));
+        Foto("01_baslangic_kartal_kayasi");
         yield return new WaitForSeconds(3f);
         var u = g.ucak.fizikKoku.position; float agl = u.y - Zemin(u.x, u.z);
-        Yaz(!g.Bitti && !g.ucus.Yerde && agl > 40 && g.Durum == Bolum5Gorev.Asama.Gecit && z0 < Bolum5Harita.GecitAgziZ, $"uçak geçidin önünde havada başladı: z {z0:0} (geçit ağzı {Bolum5Harita.GecitAgziZ:0}), 3 sn sonra yerden {agl:0} m, hız {g.ucus.Hiz * 3.6f:0} km/sa");
-        Foto("01_baslangic_kartal_kayasi");
+        Yaz(!g.Bitti && !g.ucus.Yerde && agl > 40 && g.Durum == Bolum5Gorev.Asama.Gecit && z0 > Bolum5Harita.GecitAgziZ && Mathf.Abs(z0 - Bolum5Harita.BaslangicZ) < 40 && sapma < 5, $"uçak geçidin içinde, havada, koya dönük başladı: z {z0:0} (koy girişi {Bolum5Harita.KoyGirisiZ:0}), burnu koy girişinden {sapma:0.0}° sapıyor, 3 sn sonra yerden {agl:0} m, hız {g.ucus.Hiz * 3.6f:0} km/sa");
         Yaz(g.cephane.KalanMermi == 1200 && g.cephane.KalanBomba == 16, $"cephane: {g.cephane.KalanMermi} mermi, {g.cephane.KalanBomba} bomba");
 
         // 2 · Geçit: taban alçak, iki yanı yüksek duvar; orta çizgi boyunca uçuş arazisiz
@@ -84,9 +84,11 @@ public sealed class Bolum5Dogrulama : MonoBehaviour
             enAlcakDuvar = Mathf.Min(enAlcakDuvar, duvar - taban); enYuksekTaban = Mathf.Max(enYuksekTaban, taban);
         }
         Yaz(ornek > 20 && dar >= ornek * .9f && enYuksekTaban < 45, $"geçit dar ve dik: {dar}/{ornek} örnekte iki yan duvar tabandan 120 m'den yüksek (en alçak fark {enAlcakDuvar:0} m), taban en çok {enYuksekTaban:0} m");
-        int arazi = 1 << LayerMask.NameToLayer("Arazi"); int carpma = 0; Vector3 onceki = g.ucak.fizikKoku.position;
-        var takip = Camera.main.GetComponent<UcakTakipKamerasi>();
-        for (float z = Bolum5Harita.BaslangicZ + 60; z < Bolum5Harita.KoyGirisiZ + 140; z += 30)
+        // Uçak son bölümde başlasa da geçidin tamamı, güney ağzının önünden koya kadar uçulur
+        int arazi = 1 << LayerMask.NameToLayer("Arazi"); int carpma = 0; bool erkenGecti = g.GecitGecildi;
+        float guneyZ = Bolum5Harita.GecitAgziZ - 320, guneyX = Bolum5Harita.GecitX(guneyZ); Vector3 onceki = new Vector3(guneyX, Zemin(guneyX, guneyZ) + 110, guneyZ);
+        var takip = Camera.main.GetComponent<UcakTakipKamerasi>(); Kamera(onceki, Vector3.forward);
+        for (float z = guneyZ + 60; z < Bolum5Harita.KoyGirisiZ + 140; z += 30)
         {
             float x = Bolum5Harita.GecitX(z); Vector3 p = new Vector3(x, Zemin(x, z) + 60, z);
             if (Physics.Linecast(onceki, p, arazi, QueryTriggerInteraction.Ignore)) carpma++;
@@ -95,7 +97,7 @@ public sealed class Bolum5Dogrulama : MonoBehaviour
             yield return null;
         }
         yield return null; yield return null;
-        Yaz(carpma == 0 && g.GecitGecildi && g.Durum == Bolum5Gorev.Asama.Savunma, $"uçak koya geçidin içinden, yerden 60 m'de uçarak vardı (arazi çarpması {carpma}); görev: {g.GorevMetni}");
+        Yaz(carpma == 0 && !erkenGecti && g.GecitGecildi && g.Durum == Bolum5Gorev.Asama.Savunma, $"uçak koya geçidin içinden, yerden 60 m'de uçarak vardı (arazi çarpması {carpma}); görev: {g.GorevMetni}");
 
         // 3-6 · Gemiler (sınama boyunca kıyı düşmesin)
         g.kayipSiniri = 999; Time.timeScale = 6; Guvende(g);
@@ -126,7 +128,7 @@ public sealed class Bolum5Dogrulama : MonoBehaviour
         var inenler = FindObjectsByType<Bolum5KaraTank>(FindObjectsSortMode.None).Where(x => x.name.StartsWith($"KaraTank_{ilkSira:00}_")).ToArray();
         Yaz(inenler.Length == 3 && inenler.All(x => x.Karada), $"inen 3 tank kumsalda, karada: {string.Join(", ", inenler.Select(x => $"{x.name} y={x.transform.position.y:0.0}"))}");
         var yeniSerit = g.Gemiler.FirstOrDefault(x => x != null && x.Serit == ilkSerit && x.Sira > ilkSira);
-        Yaz(yeniSerit != null, $"boşalan şeride ({ilkSerit + 1}) yeni gemi geldi: {(yeniSerit ? yeniSerit.name : "yok")}");
+        Yaz(yeniSerit != null && Mathf.Abs(yeniSerit.KiyiyaKalan - 1100) < 50, $"boşalan şeride ({ilkSerit + 1}) yeni gemi 1100 m açıktan geldi: {(yeniSerit ? yeniSerit.name : "yok")}, kıyıya {(yeniSerit ? yeniSerit.KiyiyaKalan : -1):0} m");
 
         // 5 · Yaklaşırken vurulan gemi durur, hiç tank indiremez; 6 · yerine yenisi gelir ve o da indirir
         var vur = g.Gemiler.Where(x => x != null && x.Hal == Bolum5Gemi.Durum.Yaklasiyor).OrderBy(x => x.KiyiyaKalan).FirstOrDefault();
@@ -245,6 +247,7 @@ public sealed class Bolum5Dogrulama : MonoBehaviour
         // ---------- Hafta 11 · Düşman Hattı (kendi temiz sahnesinde)
         yield return Hafta11();
         yield return Tohumlar();
+        yield return KisaBaslangic();
 
         Yaz(hata == 0, $"TOPLAM: {hata} hata");
         File.WriteAllText(Klasor + "/done.txt", hata == 0 ? "PASS" : "FAIL " + hata);
@@ -392,6 +395,40 @@ public sealed class Bolum5Dogrulama : MonoBehaviour
         Yaz(tank != null && tank.Toplandi && !icineGirdi && Duz(tank.transform.position - tank.Hedef).magnitude < 3, $"tank toplanma noktasına kendi yolunu bularak vardı; hiçbir kayanın ya da enkazın içinden geçmedi ({(tank ? tank.name : "yok")})");
         if (yeniKaya != null) Destroy(yeniKaya);
         Time.timeScale = 1;
+    }
+
+    // ================= Kısa başlangıç (koya yaklaşık 10 sn) ve açıkta hazır bekleyen ilk dalga
+    IEnumerator KisaBaslangic()
+    {
+        yield return Yukle(); var g = G;
+        // İlk 4 gemi 600 m açıkta birlikte hazır; sıra tohumdan (IlkSira), sıra farkı açıkta bekleme süresinde
+        var ilk = g.Gemiler.Where(x => x != null).OrderBy(x => x.Sira).ToArray(); bool plan = ilk.Length == 4 && g.GelenGemi == 4;
+        for (int k = 0; plan && k < 4; k++)
+        {
+            float bekleme = g.PlanBekleme[k] - k * g.ilkGemiAraligi;
+            plan = ilk[k].Serit == g.IlkSira[k] && bekleme > g.aciktaBekleme.x - .06f && bekleme < g.aciktaBekleme.y + .06f && Mathf.Abs(ilk[k].AciktaKalan + g.Sure - g.PlanBekleme[k]) < .5f;
+        }
+        Yaz(plan && ilk.All(x => x.Hal == Bolum5Gemi.Durum.Acikta && Mathf.Abs(x.KiyiyaKalan - 600) < 1), $"ilk dalga bölüm başlarken ({g.Sure:0.0}. sn) açıkta hazır: " + string.Join(", ", ilk.Select(x => $"gemi {x.Sira} şerit {x.Serit + 1} kıyıya {x.KiyiyaKalan:0} m, {x.AciktaKalan:0.0} sn bekler")));
+        // Kartal Kayası geçidin koya açılan ucunda, sağda: uçuş çizgisini ve tankların yol ağını kapatmaz
+        var kaya = GameObject.Find("KartalKayasi"); var kb = new Bounds(); float pay = -1;
+        if (kaya != null)
+        {
+            var parcalar = kaya.GetComponentsInChildren<Renderer>(); kb = parcalar[0].bounds; foreach (var r in parcalar) kb.Encapsulate(r.bounds);
+            pay = float.MaxValue; for (float z = kb.min.z; z <= kb.max.z; z += 5) pay = Mathf.Min(pay, kb.min.x - Bolum5Harita.GecitX(z));
+        }
+        Vector3 tepe = Camera.main.WorldToViewportPoint(new Vector3(kb.center.x, kb.max.y, kb.center.z)); bool ekranda = tepe.z > 0 && tepe.x > .5f && tepe.x < 1 && tepe.y > 0 && tepe.y < 1;
+        Vector3 bas = g.ucak.fizikKoku.position, son = new Vector3(g.koyGirisi.position.x, bas.y, g.koyGirisi.position.z);
+        bool engel = Physics.SphereCast(bas, 30, (son - bas).normalized, out var vurulan, Vector3.Distance(bas, son), 1 | 1 << LayerMask.NameToLayer("Arazi"), QueryTriggerInteraction.Ignore);
+        Yaz(kaya != null && ekranda && kb.min.z > bas.z && kb.max.z < g.yol.zAraligi.x - g.yol.pay && pay >= Bolum5Harita.TabanYariGenislik && !engel, $"Kartal Kayası geçidin koya açılan ucunda, sağda; başlangıçta tepesi {(ekranda ? "ekranda" : "EKRAN DIŞINDA")} ({tepe.x:0.00}, {tepe.y:0.00}): z {kb.min.z:0}…{kb.max.z:0} (tankların yol ağı z {g.yol.zAraligi.x:0}'dan başlar), geçidin orta çizgisinden {pay:0} m uzakta, tepesi {kb.max.y:0} m; uçuş çizgisinin 30 m çevresi {(engel ? "KAPALI: " + vurulan.collider.name : "boş")}");
+        // Tuşa basmadan: 8-12 sn'de koya çıkar, çarpmaz; çıkışta en az bir gemi kilit menzilinde
+        float t = Time.time; while (!g.GecitGecildi && !g.Bitti && Time.time - t < 20) yield return null;
+        float sure = g.Sure, menzil = Mathf.Min(900, g.Kilit.menzil); Vector3 p = g.ucak.fizikKoku.position;
+        var uzaklik = g.Gemiler.Where(x => x != null && x.Canli).Select(x => Vector3.Distance(p, x.NisanNoktasi)).OrderBy(m => m).ToArray();
+        int kilitlenir = g.Gemiler.Count(x => x != null && x.Canli && g.Kilit.Kontrol(x, out _));
+        Foto("11_koya_cikis");
+        Yaz(g.GecitGecildi && sure >= 8 && sure <= 12, $"tuşa basmadan koya çıkış {sure:0.0} sn (8-12 sn arası olmalı), hız {g.ucus.Hiz * 3.6f:0} km/sa");
+        Yaz(g.GecitGecildi && !g.Bitti && !g.kaza.HasCrashed, $"koya kadar çarpma yok: yerden {p.y - Zemin(p.x, p.z):0} m, uçak canı {g.ucak.saglik.Can}{(g.Bitti ? " — " + g.Neden : "")}");
+        Yaz(uzaklik.Length > 0 && uzaklik[0] <= menzil && kilitlenir > 0, $"koya çıkışta {uzaklik.Count(m => m <= menzil)} gemi {menzil:0} m kilit menzilinde (en yakını {(uzaklik.Length > 0 ? uzaklik[0] : -1):0} m), {kilitlenir} gemi kilitlenebilir");
     }
 
     IEnumerator Tohumlar()

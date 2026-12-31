@@ -6,8 +6,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 // Bölüm 5 · Kartal Geçidi görev akışı:
-// geçidin ağzında, havada başla → dar geçitten Kartal Koyu'na uç → çıkarma gemilerini durdur.
-// Koyda her an 4 şeritte 4 gemi; toplam 12 gemi gelir. Yanaşan gemi 3 tank indirir.
+// geçidin son bölümünde, havada başla (koya yaklaşık 10 sn) → dar geçitten Kartal Koyu'na uç → çıkarma gemilerini durdur.
+// Koyda her an 4 şeritte 4 gemi; toplam 12 gemi gelir. Yanaşan gemi 3 tank indirir. İlk 4 gemi bölüm başlarken açıkta hazırdır.
 // Karaya 12 tank çıkarsa "KIYI DÜŞTÜ"; uçağın canı biterse ya da çakılırsa "VURULDUN" (bölüm baştan başlar).
 // 12 geminin hepsi geldikten sonra kıyı düşmediyse "GÖREV TAMAM".
 // Hafta 11 · Düşman Hattı: gemilerin geliş sırası, açıkta bekleme süreleri ve yanaşma yerleri bir tohum sayısından üretilir
@@ -32,13 +32,14 @@ public sealed class Bolum5Gorev : MonoBehaviour
     [Tooltip("Gemilerin yanaştığı kıyı noktaları; ileri yönü kıyıya bakar. Her biri bir şerit.")] public Transform[] inisNoktalari;
     public Transform filoKoku, karaKoku;
     public float denizSeviyesi = 0;
-    [Min(100)] public float yaklasmaMesafesi = 1100;
+    [Min(100), Tooltip("İlk dalgadan sonraki gemiler kıyıdan bu kadar açıkta belirir (m).")] public float yaklasmaMesafesi = 1100;
+    [Min(100), Tooltip("İlk dalga: her şeridin ilk gemisi bölüm başlarken kıyıdan bu kadar açıkta hazırdır (m).")] public float ilkDalgaMesafesi = 600;
 
     [Header("Çıkarma")]
     public Bolum5Gemi gemiPrefab;
     [Min(1)] public int toplamGemi = 12;
     [Min(1)] public int kayipSiniri = 12;
-    [Tooltip("Şeritlerdeki ilk gemilerin arası (sn).")] public float ilkGemiAraligi = 9;
+    [Tooltip("İlk dalgadaki gemilerin kıyıya yönelme arası (sn): sıra farkı açıkta bekleme süresine eklenir.")] public float ilkGemiAraligi = 9;
     [Tooltip("Durdurulan ya da boşalan geminin yerine yenisinin gelmesi (sn).")] public float yenilemeGecikmesi = 5;
 
     [Header("Düşman uçakları")]
@@ -85,7 +86,7 @@ public sealed class Bolum5Gorev : MonoBehaviour
     public int DusurulenUcak { get; private set; }
     public int CikanGemi { get; private set; }
     public int Tohum { get; private set; }
-    /// <summary>Tohumdan üretilen düzen: i. geminin ilk şeridi (ilk dalga), açıkta bekleme süresi ve yanaşma kayması.</summary>
+    /// <summary>Tohumdan üretilen düzen: i. geminin ilk şeridi (ilk dalga), açıkta bekleme süresi (ilk dalgada sıra farkıyla birlikte) ve yanaşma kayması.</summary>
     public int[] IlkSira { get; private set; }
     public float[] PlanBekleme { get; private set; }
     public float[] PlanKayma { get; private set; }
@@ -160,7 +161,8 @@ public sealed class Bolum5Gorev : MonoBehaviour
         int n = inisNoktalari != null ? inisNoktalari.Length : 0;
         seritteki = new Bolum5Gemi[n]; seritZamani = new float[n];
         TohumKur(n);
-        for (int k = 0; k < n; k++) seritZamani[IlkSira[k]] = k * ilkGemiAraligi;
+        // İlk dalga: her şeridin ilk gemisi, tohumdaki sırayla, bölüm başlarken açıkta hazır
+        for (int k = 0; k < n && GelenGemi < toplamGemi; k++) GemiGetir(IlkSira[k]);
         if (cephane != null && cephane.silah != null) sonAtis = cephane.silah.AtisSayisi;
         if (ucus != null) ucus.HavadaBaslat(baslangicGazi, ucus.transform.forward * baslangicHizi);
         var kam = FindFirstObjectByType<UcakTakipKamerasi>();
@@ -189,6 +191,7 @@ public sealed class Bolum5Gorev : MonoBehaviour
         for (int i = 0; i < toplamGemi; i++)
         {
             PlanBekleme[i] = Mathf.Round(Mathf.Lerp(aciktaBekleme.x, aciktaBekleme.y, (float)r.NextDouble()) * 10) / 10;
+            if (i < seritSayisi) PlanBekleme[i] += i * ilkGemiAraligi; // ilk dalga birlikte hazır: sıra farkı beklemede
             PlanKayma[i] = Mathf.Round(((float)r.NextDouble() * 2 - 1) * yanasmaKaymasi);
             sb.Append($" | {i + 1}: bekle {PlanBekleme[i]:0.0} kay {PlanKayma[i]:0}");
         }
@@ -269,9 +272,10 @@ public sealed class Bolum5Gorev : MonoBehaviour
         Vector3 f = Vector3.ProjectOnPlane(n.forward, Vector3.up).normalized;
         int i = Mathf.Min(GelenGemi, PlanKayma.Length - 1);
         Vector3 varis = n.position + Vector3.Cross(Vector3.up, f) * PlanKayma[i]; varis.y = denizSeviyesi;
-        var g = Instantiate(gemiPrefab, varis - f * yaklasmaMesafesi, Quaternion.LookRotation(f), filoKoku != null ? filoKoku : transform);
+        Vector3 baslangic = varis - f * (GelenGemi < seritteki.Length ? ilkDalgaMesafesi : yaklasmaMesafesi);
+        var g = Instantiate(gemiPrefab, baslangic, Quaternion.LookRotation(f), filoKoku != null ? filoKoku : transform);
         GelenGemi++;
-        g.Baslat(this, serit, GelenGemi, varis - f * yaklasmaMesafesi, varis, PlanBekleme[i]);
+        g.Baslat(this, serit, GelenGemi, baslangic, varis, PlanBekleme[i]);
         seritteki[serit] = g; gemiler.Add(g);
         seritZamani[serit] = float.MaxValue;
         if (GelenGemi > seritteki.Length) Bildirim?.Invoke($"YENİ ÇIKARMA GEMİSİ — {GelenGemi}/{toplamGemi}");
@@ -351,7 +355,7 @@ public sealed class Bolum5Gorev : MonoBehaviour
         get
         {
             if (Durum == Asama.Bitti) return Neden;
-            if (Durum == Asama.Gecit) return "GEÇİTTEN GEÇ — KARTAL KOYU'NA UÇ (KARTAL KAYASI GEÇİDİN AĞZINDA)";
+            if (Durum == Asama.Gecit) return "GEÇİTTEN GEÇ — KARTAL KOYU'NA UÇ (KARTAL KAYASI SAĞDA)";
             Bolum5Gemi yakin = null; float bd = float.MaxValue;
             foreach (var g in gemiler) if (g != null && g.Canli) { float k = g.Hal == Bolum5Gemi.Durum.Indiriyor ? 0 : g.KiyiyaKalan; if (k < bd) { bd = k; yakin = g; } }
             if (yakin != null && yakin.Hal == Bolum5Gemi.Durum.Indiriyor) return $"GEMİ KIYIDA — TANK İNİYOR! HEMEN DURDUR (şerit {yakin.Serit + 1})";
