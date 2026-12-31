@@ -73,7 +73,7 @@ public sealed class Bolum5Dogrulama : MonoBehaviour
         yield return new WaitForSeconds(3f);
         var u = g.ucak.fizikKoku.position; float agl = u.y - Zemin(u.x, u.z);
         Yaz(!g.Bitti && !g.ucus.Yerde && agl > 40 && g.Durum == Bolum5Gorev.Asama.Gecit && z0 > Bolum5Harita.GecitAgziZ && Mathf.Abs(z0 - Bolum5Harita.BaslangicZ) < 40 && sapma < 5, $"uçak geçidin içinde, havada, koya dönük başladı: z {z0:0} (koy girişi {Bolum5Harita.KoyGirisiZ:0}), burnu koy girişinden {sapma:0.0}° sapıyor, 3 sn sonra yerden {agl:0} m, hız {g.ucus.Hiz * 3.6f:0} km/sa");
-        Yaz(g.cephane.KalanMermi == 1200 && g.cephane.KalanBomba == 16, $"cephane: {g.cephane.KalanMermi} mermi, {g.cephane.KalanBomba} bomba");
+        Yaz(g.cephane.KalanMermi == 1200 && g.cephane.KalanBomba == 30, $"cephane: {g.cephane.KalanMermi} mermi, {g.cephane.KalanBomba} bomba");
 
         // 2 · Geçit: taban alçak, iki yanı yüksek duvar; orta çizgi boyunca uçuş arazisiz
         int ornek = 0, dar = 0; float enAlcakDuvar = float.MaxValue, enYuksekTaban = float.MinValue;

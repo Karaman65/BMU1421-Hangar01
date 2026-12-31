@@ -121,7 +121,7 @@ public static class Bolum5Kurucu
             var m = ps.main; m.startSize = 1.1f; m.startLifetime = .06f; m.maxParticles = 4; m.startColor = new Color(2.2f, 1.4f, .45f);
             EditorUtility.SetDirty(ps);
         }
-        var cephane = Ekle<Bolum4Cephane>(plane.gameObject); cephane.silah = silah; cephane.bomba = yuk; cephane.mermiSiniri = 1200; cephane.bombaSiniri = 16;
+        var cephane = Ekle<Bolum4Cephane>(plane.gameObject); cephane.silah = silah; cephane.bomba = yuk; cephane.mermiSiniri = 1200; cephane.bombaSiniri = 30;
         gorev.cephane = cephane;
         var dumanGo = plane.Find("Bolum4MotorDumani")?.gameObject ?? new GameObject("Bolum4MotorDumani");
         dumanGo.transform.SetParent(plane, false); dumanGo.transform.localPosition = new Vector3(0, 1.05f, 1.7f); dumanGo.transform.localRotation = Quaternion.Euler(0, 180, 0);

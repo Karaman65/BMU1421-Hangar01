@@ -60490,7 +60490,7 @@ MonoBehaviour:
   silah: {fileID: 1913351243}
   bomba: {fileID: 1913351241}
   mermiSiniri: 1200
-  bombaSiniri: 16
+  bombaSiniri: 30
 --- !u!114 &1913351245
 MonoBehaviour:
   m_ObjectHideFlags: 0

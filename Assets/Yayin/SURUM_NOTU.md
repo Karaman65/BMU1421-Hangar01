@@ -8,7 +8,7 @@
 
 - Bölüm 5–7: uçuş geçidin son bölümünde başlıyor; koya yaklaşık 10 saniyede çıkılıyor.
 - Bölüm 5–7: ilk dalgadaki 4 gemi kıyıdan 600 m açıkta başlıyor. Sonraki gemiler eskisi gibi 1100 m açıkta beliriyor.
-- Bölüm 5–7: bomba sayısı 10'dan 16'ya çıktı.
+- Bölüm 5–7: bomba sayısı 10 → 16 → 30 oldu.
 - Bölüm 5–7: düşman avcının ateş aralığı 0,3 → 0,45 → 1,0 sn, saçılması 1,4° → 1,8° → 4°, mermi hasarı 2 → 1 oldu. Avcılar gelmeye ve ateş etmeye devam ediyor ama daha seyrek, daha dağınık ve daha hafif vuruyor. Neden: 0,45'le kendi uçuşlarımda avcılar hâlâ çok çabuk vuruyordu. Bu değişiklikten önceki uçuşlar denge notunda "Sonra" verisi sayılmaz.
 - Bölüm 6–7: DALIŞ / AGL / BOMBA kâğıdı ekranın sol ortasından sol kenara, görev kâğıdının altına alındı. Ekran dışındaki gemiyi gösteren ok ve hedef işareti kâğıdın üstüne binmiyor. Bölüm 1–5'te kâğıdın yeri aynı.
 - Künye: Nu.D.36 uçak modeli (Bölüm 1) · bu projede Blender betiğiyle üretildi (blender/create_nu_d36.py) · kendi çalışmamız.
