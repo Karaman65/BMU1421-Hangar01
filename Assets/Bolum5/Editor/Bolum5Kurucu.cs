@@ -121,7 +121,7 @@ public static class Bolum5Kurucu
             var m = ps.main; m.startSize = 1.1f; m.startLifetime = .06f; m.maxParticles = 4; m.startColor = new Color(2.2f, 1.4f, .45f);
             EditorUtility.SetDirty(ps);
         }
-        var cephane = Ekle<Bolum4Cephane>(plane.gameObject); cephane.silah = silah; cephane.bomba = yuk; cephane.mermiSiniri = 1200; cephane.bombaSiniri = 10;
+        var cephane = Ekle<Bolum4Cephane>(plane.gameObject); cephane.silah = silah; cephane.bomba = yuk; cephane.mermiSiniri = 1200; cephane.bombaSiniri = 16;
         gorev.cephane = cephane;
         var dumanGo = plane.Find("Bolum4MotorDumani")?.gameObject ?? new GameObject("Bolum4MotorDumani");
         dumanGo.transform.SetParent(plane, false); dumanGo.transform.localPosition = new Vector3(0, 1.05f, 1.7f); dumanGo.transform.localRotation = Quaternion.Euler(0, 180, 0);
@@ -414,7 +414,7 @@ public static class Bolum5Kurucu
         var d = root.AddComponent<Bolum5DusmanUcak>(); d.model = model; d.namlu = namlu; d.mermiPrefab = mermi; d.makineliHasari = hasar;
         d.duman = Duman(dumanGo, true, .75f, 3.5f, new Vector2(1.2f, 2), 3, 30);
         var sh = d.duman.shape; sh.angle = 3; sh.radius = .3f; var mm = d.duman.main; mm.startSpeed = .5f; mm.gravityModifier = 0;
-        d.menzil = 420; d.atisAraligi = .3f; d.hasar = 2; d.sacilma = 1.4f; d.hiz = 34;
+        d.menzil = 420; d.atisAraligi = .45f; d.hasar = 2; d.sacilma = 1.8f; d.hiz = 34;
         return Kaydet(root, "DusmanUcak").GetComponent<Bolum5DusmanUcak>();
     }
 

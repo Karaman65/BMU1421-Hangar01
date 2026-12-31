@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &5238321271705457998
+--- !u!1001 &5891452579384549513
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -59,35 +59,35 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1889815174788721880, guid: b3f57b338dbbe13488d17ea55e3a16b6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4279430734593354312}
+      addedObject: {fileID: 6346310019918695131}
     - targetCorrespondingSourceObject: {fileID: 1889815174788721880, guid: b3f57b338dbbe13488d17ea55e3a16b6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6539714701725101847}
+      addedObject: {fileID: 8316792641724319472}
   m_SourcePrefab: {fileID: 100100000, guid: b3f57b338dbbe13488d17ea55e3a16b6, type: 3}
---- !u!1 &5948051773130078614 stripped
+--- !u!1 &5475070976815975505 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1889815174788721880, guid: b3f57b338dbbe13488d17ea55e3a16b6, type: 3}
-  m_PrefabInstance: {fileID: 5238321271705457998}
+  m_PrefabInstance: {fileID: 5891452579384549513}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &4279430734593354312
+--- !u!114 &6346310019918695131
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5948051773130078614}
+  m_GameObject: {fileID: 5475070976815975505}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 46d64645a62c3f24fadc79a3fa2e208c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rota7SuSicrama
---- !u!114 &6539714701725101847
+--- !u!114 &8316792641724319472
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5948051773130078614}
+  m_GameObject: {fileID: 5475070976815975505}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41d9a4df28038534e8018e465650bc76, type: 3}
